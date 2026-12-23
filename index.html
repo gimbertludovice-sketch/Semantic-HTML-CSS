@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gimbert Ludovice — BSIT Portfolio &amp; HTML5 Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS — RED, BLACK & SUBTLE BLUE THEME
+═══════════════════════════════════════════ */
+:root{
+  --bg-0:#050507;
+  --bg-1:#0a0a0f;
+  --bg-2:#111118;
+  --bg-3:#181822;
+  --bg-card:rgba(16,16,24,0.86);
+
+  --red:#dc2626;
+  --red-bright:#ef4444;
+  --red-soft:#f87171;
+  --red-deep:#7f1d1d;
+  --red-glow:rgba(220,38,38,0.28);
+
+  --blue-accent:#2563eb;
+  --blue-soft:#60a5fa;
+  --blue-glow:rgba(37,99,235,0.16);
+  --blue-subtle:rgba(30,58,138,0.18);
+
+  --ok:#22c55e;
+  --warn:#f59e0b;
+
+  --g1:rgba(255,255,255,0.035);
+  --g2:rgba(255,255,255,0.08);
+  --g3:rgba(255,255,255,0.15);
+  --line-red:rgba(239,68,68,0.28);
+  --line-blue:rgba(96,165,250,0.22);
+
+  --text:#f8fafc;
+  --body:#cbd5e1;
+  --sub:#94a3b8;
+  --muted:#64748b;
+
+  --fh:'Inter',system-ui,-apple-system,sans-serif;
+  --fd:'Playfair Display',Georgia,serif;
+  --fm:'JetBrains Mono','Courier New',monospace;
+  --fhist-title:'Cinzel',Georgia,serif;
+  --fhist-body:'EB Garamond',Georgia,serif;
+
+  --r8:8px; --r12:12px; --r16:16px; --r20:20px; --r24:24px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--fh);background:var(--bg-0);color:var(--text)}
+body{
+  display:flex;flex-direction:column;
+  height:100vh;height:100dvh;overflow:hidden;
+  position:relative;
+}
+
+/* Ambient Red + Black + Subtle Blue Background */
+.bg-ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 65% 50% at 10% 8%, rgba(220,38,38,0.20) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 92% 14%, rgba(30,64,175,0.19) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 78% 92%, rgba(185,28,28,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 22% 88%, rgba(29,78,216,0.12) 0%, transparent 62%),
+    linear-gradient(160deg,#050507 0%,#08090e 52%,#0b0608 100%);
+}
+.bg-ambient::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* ═══════════════════════════════════════════
+   TOPBAR
+═══════════════════════════════════════════ */
+.topbar{
+  flex-shrink:0;position:relative;z-index:120;
+  background:rgba(7,7,11,0.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(239,68,68,0.22);
+  padding:0 18px;
+  padding-top:env(safe-area-inset-top);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  height:58px;
+  box-shadow:0 6px 32px rgba(0,0,0,0.65);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  background:none;border:none;color:inherit;cursor:pointer;text-align:left;
+  min-width:0;
+}
+.avatar{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--red) 0%,#7f1d1d 55%,#1e3a8a 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:0.76rem;color:#fff;overflow:hidden;
+  box-shadow:0 0 0 2px rgba(239,68,68,0.45),0 0 18px rgba(220,38,38,0.25);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{
+  font-size:0.9rem;font-weight:800;color:var(--text);letter-spacing:-0.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-sub{
+  font-family:var(--fm);font-size:0.55rem;color:var(--sub);
+  letter-spacing:1.4px;text-transform:uppercase;
+}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pill-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--fm);font-size:0.66rem;font-weight:600;
+  padding:6px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.04);color:var(--body);
+  transition:all .2s ease;white-space:nowrap;
+}
+.pill-btn:hover{border-color:var(--red-bright);color:#fff;background:rgba(220,38,38,0.14)}
+.pill-dash{
+  border-color:rgba(239,68,68,0.4);
+  background:linear-gradient(135deg,rgba(220,38,38,0.22),rgba(30,58,138,0.22));
+  color:#fff;
+}
+.pill-pts{
+  font-family:var(--fm);font-size:0.66rem;
+  background:rgba(255,255,255,0.04);border:1px solid var(--g2);
+  padding:6px 12px;border-radius:999px;color:var(--sub);white-space:nowrap;
+}
+.pill-pts strong{color:var(--red-soft)}
+.pill-prog{color:var(--blue-soft);border-color:rgba(96,165,250,0.28)}
+
+/* ═══════════════════════════════════════════
+   NAV TABS
+═══════════════════════════════════════════ */
+.nav-wrap{
+  flex-shrink:0;position:relative;z-index:110;
+  background:rgba(9,9,14,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--g2);
+  display:flex;padding:0 6px;
+}
+.tab{
+  flex:1;position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 4px 11px;
+  color:var(--muted);background:none;border:none;cursor:pointer;
+  font-family:var(--fh);transition:color .2s;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab:hover{color:var(--body)}
+.tab.active{color:#fff}
+.tab-icon{font-size:1.05rem;line-height:1.1;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.tab.active .tab-icon{transform:translateY(-1px) scale(1.14)}
+.tab-label{font-size:0.64rem;font-weight:700;letter-spacing:.2px}
+.tab-pts{font-family:var(--fm);font-size:0.51rem;color:var(--muted)}
+.tab.active .tab-pts{color:var(--red-soft)}
+.tab.visited::after{
+  content:'';position:absolute;top:7px;right:calc(50% - 24px);
+  width:5px;height:5px;border-radius:50%;background:var(--blue-soft);
+  box-shadow:0 0 8px var(--blue-soft);
+}
+.tab-ink{
+  position:absolute;bottom:0;height:2.5px;border-radius:3px 3px 0 0;
+  background:linear-gradient(90deg,var(--red-bright),var(--blue-soft));
+  box-shadow:0 0 14px rgba(239,68,68,0.65);
+  transition:left .34s cubic-bezier(.4,0,.2,1),width .34s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+
+/* ═══════════════════════════════════════════
+   VIEWPORT & TRACK
+═══════════════════════════════════════════ */
+.viewport{flex:1;position:relative;overflow:hidden;min-height:0;z-index:10}
+.track{
+  display:flex;height:100%;width:600%;
+  transition:transform .45s cubic-bezier(.4,0,.2,1);
+  will-change:transform;touch-action:pan-y;
+}
+.section{
+  width:16.666667%;height:100%;flex-shrink:0;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:rgba(239,68,68,0.35) transparent;
+  display:flex;flex-direction:column;align-items:center;
+  padding:26px 20px 64px;
+}
+.section::-webkit-scrollbar{width:5px}
+.section::-webkit-scrollbar-thumb{background:rgba(239,68,68,0.35);border-radius:4px}
+
+.section-inner{width:100%;max-width:1080px;display:flex;flex-direction:column;align-items:center}
+.section-head{width:100%;text-align:center;margin-bottom:24px;flex-shrink:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--fm);font-size:0.6rem;letter-spacing:2.8px;text-transform:uppercase;
+  color:var(--red-soft);margin-bottom:8px;
+}
+.eyebrow::before,.eyebrow::after{
+  content:'';display:block;height:1px;width:28px;
+  background:linear-gradient(90deg,transparent,rgba(239,68,68,0.6),transparent);
+}
+.section-title{
+  font-family:var(--fd);font-size:clamp(1.6rem,3.2vw,2.35rem);font-weight:900;
+  line-height:1.14;letter-spacing:-0.4px;color:#fff;margin-bottom:6px;
+}
+.section-desc{font-size:0.86rem;color:var(--sub);max-width:650px;margin:0 auto;line-height:1.55}
+
+/* Reusable Buttons & Glass Cards */
+.card{
+  width:100%;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,rgba(22,18,24,0.86) 0%,rgba(10,12,20,0.88) 100%);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:var(--r20);padding:24px;
+  box-shadow:0 16px 48px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),rgba(239,68,68,0.4),var(--blue-accent));
+  opacity:.85;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:var(--r12);border:1px solid transparent;
+  font-family:var(--fh);font-size:0.84rem;font-weight:700;cursor:pointer;
+  transition:all .2s ease;text-decoration:none;white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#dc2626 0%,#991b1b 100%);
+  color:#fff;box-shadow:0 6px 24px rgba(220,38,38,0.38);
+}
+.btn-primary:hover{transform:translateY(-2px);background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%);box-shadow:0 10px 30px rgba(239,68,68,0.48)}
+.btn-ghost{
+  background:rgba(255,255,255,0.045);border-color:rgba(255,255,255,0.14);color:var(--text);
+}
+.btn-ghost:hover{background:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.45);transform:translateY(-2px)}
+.btn-blue{
+  background:linear-gradient(135deg,rgba(30,58,138,0.75),rgba(15,23,42,0.9));
+  border-color:rgba(96,165,250,0.4);color:#e2e8f0;
+}
+.btn-blue:hover{border-color:var(--blue-soft);background:rgba(37,99,235,0.38);transform:translateY(-2px)}
+.btn-sm{padding:7px 12px;font-size:0.74rem;border-radius:var(--r8)}
+.micro{
+  font-family:var(--fm);font-size:0.58rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--red-soft);margin-bottom:6px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--fm);font-size:0.62rem;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:var(--body);
+}
+.chip-red{border-color:rgba(239,68,68,0.35);background:rgba(220,38,38,0.14);color:#fecaca}
+.chip-blue{border-color:rgba(96,165,250,0.35);background:rgba(37,99,235,0.14);color:#bfdbfe}
+.chip-ok{border-color:rgba(34,197,94,0.35);background:rgba(34,197,94,0.12);color:#bbf7d0}
+
+/* ═══════════════════════════════════════════
+   SLIDE 0 — INTRO LANDING PAGE
+═══════════════════════════════════════════ */
+.hero-grid{
+  display:grid;grid-template-columns:1.35fr 0.95fr;gap:22px;width:100%;align-items:stretch;
+}
+.hero-main{
+  padding:36px 34px;border-radius:var(--r24);position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 18%, rgba(37,99,235,0.22), transparent 46%),
+    radial-gradient(circle at 8% 90%, rgba(220,38,38,0.25), transparent 52%),
+    linear-gradient(145deg,#0f0b0e 0%,#08090f 100%);
+  border:1px solid rgba(239,68,68,0.28);
+  box-shadow:0 24px 60px rgba(0,0,0,0.58);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  font-family:var(--fm);font-size:0.62rem;letter-spacing:1.4px;text-transform:uppercase;
+  color:#fecaca;background:rgba(220,38,38,0.15);border:1px solid rgba(239,68,68,0.38);
+  padding:6px 12px;border-radius:999px;margin-bottom:16px;
+}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 10px var(--red-bright)}
+.hero-title{
+  font-family:var(--fd);font-size:clamp(2rem,4vw,3.15rem);font-weight:900;
+  line-height:1.06;letter-spacing:-0.8px;margin-bottom:14px;
+}
+.hero-title span{
+  background:linear-gradient(90deg,#ef4444 0%,#f87171 48%,#60a5fa 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{font-size:0.95rem;color:var(--body);line-height:1.68;max-width:560px;margin-bottom:24px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
+
+.hero-profile{
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  padding:26px;border-radius:var(--r24);
+  background:linear-gradient(155deg,rgba(18,16,24,0.94),rgba(9,13,26,0.92));
+  border:1px solid rgba(96,165,250,0.22);
+  box-shadow:0 20px 52px rgba(0,0,0,0.52);
+}
+.hp-top{display:flex;align-items:center;gap:14px}
+.hp-avatar{
+  width:66px;height:66px;border-radius:18px;flex-shrink:0;
+  background:linear-gradient(135deg,#dc2626,#7f1d1d 55%,#1d4ed8);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  font-family:var(--fd);font-size:1.4rem;font-weight:900;color:#fff;
+  box-shadow:0 8px 28px rgba(220,38,38,0.38);border:2px solid rgba(255,255,255,0.18);
+}
+.hp-avatar img{width:100%;height:100%;object-fit:cover}
+.hp-name{font-size:1.15rem;font-weight:800;color:#fff;line-height:1.2}
+.hp-role{font-family:var(--fm);font-size:0.63rem;color:var(--blue-soft);margin-top:3px}
+.hp-progress{background:rgba(255,255,255,0.035);border:1px solid var(--g2);border-radius:var(--r12);padding:13px}
+.hp-prog-head{display:flex;justify-content:space-between;font-family:var(--fm);font-size:0.66rem;color:var(--body);margin-bottom:8px}
+.prog-bar{height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--red-bright),var(--blue-soft));border-radius:999px;transition:width .35s ease}
+.hp-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp-stat{
+  background:rgba(255,255,255,0.03);border:1px solid var(--g2);
+  border-radius:var(--r12);padding:10px 12px;
+}
+.hp-stat strong{display:block;font-size:1.05rem;font-weight:800;color:#fff}
+.hp-stat span{font-family:var(--fm);font-size:0.56rem;color:var(--sub);text-transform:uppercase;letter-spacing:.8px}
+
+.stat-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;margin:20px 0;
+}
+.stat-tile{
+  background:linear-gradient(155deg,rgba(18,14,18,0.88),rgba(9,12,22,0.88));
+  border:1px solid var(--g2);border-radius:var(--r16);padding:16px 18px;text-align:center;
+  transition:border-color .2s,transform .2s;
+}
+.stat-tile:hover{border-color:rgba(239,68,68,0.45);transform:translateY(-2px)}
+.stat-tile strong{display:block;font-family:var(--fd);font-size:1.55rem;color:var(--red-soft);line-height:1.1}
+.stat-tile span{font-size:0.72rem;color:var(--sub)}
+
+.bento-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;
+}
+.bento-card{
+  display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;
+  padding:20px;border-radius:var(--r16);color:#fff;
+  background:linear-gradient(155deg,rgba(20,16,22,0.9),rgba(10,12,20,0.9));
+  border:1px solid var(--g2);transition:all .24s ease;position:relative;overflow:hidden;
+}
+.bento-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(239,68,68,0.55);
+  box-shadow:0 16px 40px rgba(220,38,38,0.18);
+}
+.bento-card.wide{grid-column:span 2}
+.bento-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.bento-ico{
+  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;background:rgba(220,38,38,0.16);border:1px solid rgba(239,68,68,0.32);
+}
+.bento-card h3{font-size:1rem;font-weight:800}
+.bento-card p{font-size:0.8rem;color:var(--sub);line-height:1.55}
+.bento-link{margin-top:auto;font-family:var(--fm);font-size:0.66rem;color:var(--red-soft);padding-top:6px}
+
+/* ═══════════════════════════════════════════
+   SLIDE 1 — ABOUT ME (HISTORICAL CHRONICLE STYLE)
+═══════════════════════════════════════════ */
+.hist-folio{
+  width:100%;max-width:960px;
+  padding:18px;border-radius:20px;
+  background:linear-gradient(145deg,#2a0d11 0%,#14090c 55%,#0e1320 100%);
+  border:2px solid #8b5e34;
+  box-shadow:0 26px 80px rgba(0,0,0,0.72),0 0 40px rgba(185,28,28,0.18);
+  position:relative;
+}
+.hist-paper{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(168,118,62,0.18), transparent 48%),
+    radial-gradient(ellipse at 86% 88%, rgba(139,30,30,0.13), transparent 52%),
+    radial-gradient(ellipse at 88% 12%, rgba(30,58,138,0.08), transparent 45%),
+    repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(120,82,42,0.06) 30px),
+    linear-gradient(160deg,#f5ead3 0%,#ebd9b8 52%,#e1c89c 100%);
+  color:#2b1b13;
+  border-radius:12px;
+  border:3px double #7b4f28;
+  padding:42px 46px 38px;
+  font-family:var(--fhist-body);
+  box-shadow:inset 0 0 70px rgba(112,72,34,0.28);
+}
+.hist-corner{
+  position:absolute;width:30px;height:30px;border:2px solid #7f1d1d;opacity:.65;pointer-events:none;
+}
+.hc-tl{top:12px;left:12px;border-right:none;border-bottom:none}
+.hc-tr{top:12px;right:12px;border-left:none;border-bottom:none}
+.hc-bl{bottom:12px;left:12px;border-right:none;border-top:none}
+.hc-br{bottom:12px;right:12px;border-left:none;border-top:none}
+
+.hist-header{text-align:center;border-bottom:2px solid #8b5e34;padding-bottom:20px;margin-bottom:26px;position:relative}
+.hist-header::after{
+  content:'❖ ─── ✦ ─── ❖';display:block;color:#8b1e1e;font-size:0.9rem;
+  letter-spacing:6px;margin-top:12px;opacity:.85;
+}
+.hist-roman{
+  font-family:var(--fhist-title);font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;
+  color:#6c3b20;margin-bottom:8px;font-weight:700;
+}
+.hist-name{
+  font-family:var(--fhist-title);font-size:clamp(1.75rem,3.6vw,2.7rem);
+  font-weight:800;color:#5a1111;letter-spacing:1.2px;line-height:1.12;
+  text-shadow:0 1px 0 rgba(255,255,255,0.6);
+}
+.hist-subtitle{
+  font-style:italic;font-size:1.12rem;color:#4a3325;margin-top:6px;
+}
+
+.hist-intro-wrap{display:grid;grid-template-columns:1.45fr 0.75fr;gap:26px;align-items:start;margin-bottom:28px}
+.hist-lead{
+  font-size:1.14rem;line-height:1.78;color:#2b1b13;text-align:justify;
+}
+.hist-lead::first-letter{
+  float:left;font-family:var(--fhist-title);font-size:3.6rem;line-height:0.86;
+  padding:4px 10px 0 0;color:#7f1d1d;font-weight:800;
+}
+.hist-stamp-card{
+  background:rgba(123,79,40,0.09);border:1px solid #8b5e34;border-radius:8px;padding:16px;
+  text-align:center;box-shadow:inset 0 0 18px rgba(123,79,40,0.12);
+}
+.hist-stamp-label{font-family:var(--fhist-title);font-size:0.62rem;letter-spacing:2px;color:#6b1e1e;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.hist-stat-row{border-top:1px dashed rgba(123,79,40,0.45);padding:7px 0;font-size:0.95rem}
+.hist-stat-row strong{display:block;font-family:var(--fhist-title);font-size:0.78rem;color:#1e3a5f}
+
+.hist-records{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px;
+}
+.hist-box{
+  background:rgba(255,248,232,0.55);border:1px solid #9c6e40;border-radius:8px;padding:16px 18px;
+}
+.hist-box-title{
+  font-family:var(--fhist-title);font-size:0.74rem;letter-spacing:1.8px;
+  color:#7f1d1d;text-transform:uppercase;margin-bottom:6px;font-weight:700;
+  border-bottom:1px solid rgba(139,94,52,0.35);padding-bottom:4px;
+}
+.hist-box p{font-size:1.02rem;line-height:1.58;color:#2f1d14}
+
+.hist-timeline-head{
+  font-family:var(--fhist-title);font-size:0.95rem;letter-spacing:2.4px;text-transform:uppercase;
+  color:#5a1111;text-align:center;margin:8px 0 18px;
+}
+.hist-timeline{
+  position:relative;padding-left:26px;border-left:2px solid #8b1e1e;margin-bottom:28px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.tl-item{position:relative;background:rgba(255,250,238,0.5);border:1px solid rgba(139,94,52,0.42);border-radius:8px;padding:12px 16px}
+.tl-item::before{
+  content:'';position:absolute;left:-33px;top:16px;width:12px;height:12px;
+  border-radius:50%;background:#8b1e1e;border:2px solid #f5ead3;
+  box-shadow:0 0 0 2px #8b5e34;
+}
+.tl-era{font-family:var(--fhist-title);font-size:0.72rem;letter-spacing:1.6px;color:#1e3a5f;font-weight:700;text-transform:uppercase}
+.tl-item h4{font-family:var(--fhist-title);font-size:0.92rem;color:#5a1111;margin:2px 0 4px}
+.tl-item p{font-size:0.98rem;line-height:1.5;color:#332117}
+
+.hist-footer{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  border-top:2px solid #8b5e34;padding-top:20px;
+}
+.wax-wrap{display:flex;align-items:center;gap:14px}
+.wax-seal{
+  width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#b91c1c 0%,#7f1d1d 60%,#450a0a 100%);
+  border:3px solid #991b1b;outline:2px dashed rgba(245,234,211,0.5);outline-offset:-6px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fhist-title);font-weight:800;font-size:1.15rem;color:#f5ead3;
+  box-shadow:0 6px 18px rgba(69,10,10,0.45);flex-shrink:0;
+}
+.sig-text{font-family:var(--fd);font-style:italic;font-size:1.3rem;color:#5a1111}
+.sig-sub{font-size:0.86rem;color:#5c402f}
+.archival-stamp{
+  border:2px solid #1e3a5f;color:#1e3a5f;padding:6px 12px;border-radius:4px;
+  font-family:var(--fhist-title);font-size:0.65rem;letter-spacing:2px;font-weight:700;
+  transform:rotate(-3deg);opacity:.82;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 2 — INTERACTIVE SEMANTIC HTML5 PAGE
+═══════════════════════════════════════════ */
+.sem-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;max-width:960px;margin-bottom:14px;
+}
+.sem-toolbar-group{display:flex;flex-wrap:wrap;gap:8px}
+
+.sem-shell{
+  width:100%;max-width:960px;border-radius:var(--r20);overflow:hidden;
+  border:1px solid rgba(239,68,68,0.34);
+  background:#0a0a10;
+  box-shadow:0 24px 68px rgba(0,0,0,0.65);
+}
+.browser-chrome{
+  background:#11111a;border-bottom:1px solid var(--g2);
+  padding:10px 16px;display:flex;align-items:center;gap:12px;
+}
+.bc-dots{display:flex;gap:6px}
+.bc-dots span{width:10px;height:10px;border-radius:50%;display:block}
+.bc-dots span:nth-child(1){background:#ef4444}
+.bc-dots span:nth-child(2){background:#f59e0b}
+.bc-dots span:nth-child(3){background:#22c55e}
+.bc-url{
+  flex:1;background:rgba(0,0,0,0.45);border:1px solid var(--g2);border-radius:999px;
+  padding:5px 14px;font-family:var(--fm);font-size:0.66rem;color:var(--sub);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.sem-doc{background:#0b0c12;position:relative}
+.sem-header{
+  background:
+    radial-gradient(circle at 88% 25%, rgba(37,99,235,0.28), transparent 45%),
+    linear-gradient(135deg,#2a080a 0%,#0f0d16 65%,#0a1224 100%);
+  padding:28px 32px;position:relative;border-bottom:1px solid rgba(239,68,68,0.22);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.sem-header h1{font-family:var(--fd);font-size:1.75rem;color:#fff;margin-bottom:4px}
+.sem-header p{font-family:var(--fm);font-size:0.64rem;color:#fca5a5;letter-spacing:1.4px;text-transform:uppercase}
+.sem-code-mark{font-family:var(--fm);font-size:2rem;font-weight:800;color:rgba(96,165,250,0.28)}
+
+.sem-nav{
+  background:#11111b;padding:0 24px;display:flex;flex-wrap:wrap;gap:4px;
+  border-bottom:1px solid var(--g2);
+}
+.sem-nav a{
+  padding:12px 15px;color:var(--sub);text-decoration:none;
+  font-size:0.8rem;font-weight:700;border-bottom:2.5px solid transparent;
+  transition:all .2s;cursor:pointer;
+}
+.sem-nav a:hover{color:#fff}
+.sem-nav a.active{color:#fca5a5;border-bottom-color:var(--red-bright);background:rgba(220,38,38,0.08)}
+
+.sem-main{
+  padding:24px 28px;display:grid;grid-template-columns:1.6fr 0.8fr;gap:18px;
+  min-height:280px;align-items:start;
+}
+.sem-view-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sem-card{
+  background:rgba(255,255,255,0.035);border:1px solid var(--g2);
+  border-radius:var(--r12);padding:18px;position:relative;
+}
+.sem-card.span2{grid-column:span 2}
+.sem-tag-badge{
+  font-family:var(--fm);font-size:0.56rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--blue-soft);margin-bottom:7px;display:inline-block;
+}
+.sem-card h3{font-size:0.96rem;color:#fff;margin-bottom:6px}
+.sem-card p{font-size:0.8rem;color:var(--body);line-height:1.6}
+.sem-aside{
+  background:linear-gradient(160deg,rgba(220,38,38,0.08),rgba(30,58,138,0.10));
+  border:1px solid rgba(96,165,250,0.22);border-radius:var(--r12);padding:18px;
+}
+.sem-aside ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sem-aside li{font-size:0.77rem;color:var(--body);display:flex;justify-content:space-between;border-bottom:1px dashed var(--g2);padding-bottom:6px}
+.sem-aside li span{font-family:var(--fm);font-size:0.68rem;color:var(--red-soft)}
+.sem-mini-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sem-mini-gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--g2);display:block}
+.sem-contact-form{display:grid;gap:10px;margin-top:10px}
+.sem-contact-form input,.sem-contact-form textarea{
+  width:100%;padding:9px 12px;border-radius:8px;border:1px solid var(--g3);
+  background:rgba(0,0,0,0.4);color:#fff;font-family:var(--fh);font-size:0.8rem;outline:none;
+}
+.sem-contact-form input:focus,.sem-contact-form textarea:focus{border-color:var(--red-bright)}
+
+.sem-footer{
+  background:#07070b;padding:15px 28px;border-top:1px solid var(--g2);
+  text-align:center;color:var(--sub);font-family:var(--fm);font-size:0.68rem;
+}
+
+/* X-Ray Semantic Tag Outline Mode */
+.xray-on [data-sem]{
+  outline:2px dashed rgba(96,165,250,0.85) !important;
+  outline-offset:-2px;position:relative;
+}
+.xray-on [data-sem]::after{
+  content:'<' attr(data-sem) '>';
+  position:absolute;top:2px;right:6px;z-index:20;
+  font-family:var(--fm);font-size:0.55rem;font-weight:700;
+  background:#1d4ed8;color:#fff;padding:1px 6px;border-radius:4px;
+  pointer-events:none;
+}
+
+/* Source Code Viewer */
+.sem-code-box{
+  display:none;width:100%;max-width:960px;margin-top:14px;
+  background:#08080e;border:1px solid rgba(96,165,250,0.3);border-radius:var(--r16);overflow:hidden;
+}
+.sem-code-box.open{display:block}
+.sem-code-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 16px;background:#10121e;border-bottom:1px solid var(--g2);
+  font-family:var(--fm);font-size:0.68rem;color:var(--blue-soft);
+}
+.sem-code-box pre{
+  padding:16px;overflow-x:auto;font-family:var(--fm);font-size:0.72rem;
+  line-height:1.58;color:#e2e8f0;max-height:280px;
+}
+
+/* Clickable Tag Shelf */
+.tag-shelf-wrap{width:100%;max-width:960px;margin-top:18px}
+.tag-shelf{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tag-btn{
+  font-family:var(--fm);font-size:0.66rem;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.04);color:var(--body);
+  cursor:pointer;transition:all .18s;
+}
+.tag-btn:hover,.tag-btn.active{
+  border-color:var(--red-bright);background:rgba(220,38,38,0.2);color:#fff;transform:translateY(-1px);
+}
+.tag-btn.blue{border-color:rgba(96,165,250,0.3);color:var(--blue-soft)}
+.tag-btn.blue.active,.tag-btn.blue:hover{background:rgba(37,99,235,0.24);border-color:var(--blue-soft);color:#fff}
+.tag-info{
+  margin-top:12px;padding:13px 16px;border-radius:var(--r12);
+  background:rgba(15,17,28,0.9);border:1px solid rgba(96,165,250,0.25);
+  font-size:0.82rem;color:var(--body);text-align:center;line-height:1.55;
+}
+.tag-info strong{color:#fca5a5;font-family:var(--fm)}
+
+/* ═══════════════════════════════════════════
+   SLIDE 3 — GALLERY LANDING PAGE
+═══════════════════════════════════════════ */
+.gal-hero{
+  width:100%;border-radius:var(--r24);overflow:hidden;position:relative;
+  display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:center;
+  padding:28px;margin-bottom:20px;
+  background:
+    radial-gradient(circle at 86% 18%, rgba(37,99,235,0.24), transparent 50%),
+    linear-gradient(135deg,#18090c 0%,#0b0c14 100%);
+  border:1px solid rgba(239,68,68,0.3);
+  box-shadow:0 20px 54px rgba(0,0,0,0.55);
+}
+.gal-hero h3{font-family:var(--fd);font-size:clamp(1.45rem,2.7vw,2rem);margin-bottom:8px;line-height:1.15}
+.gal-hero p{font-size:0.86rem;color:var(--body);line-height:1.6;margin-bottom:16px}
+.gal-hero-img-wrap{
+  border-radius:var(--r16);overflow:hidden;border:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 16px 40px rgba(0,0,0,0.6);aspect-ratio:16/10;background:#0a0a0f;
+}
+.gal-hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+
+.gal-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;margin-bottom:18px;
+}
+.filter-pills{display:flex;flex-wrap:wrap;gap:7px}
+.fpill{
+  padding:7px 14px;border-radius:999px;font-size:0.74rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.04);color:var(--body);transition:all .18s;
+}
+.fpill:hover{border-color:var(--red-soft);color:#fff}
+.fpill.active{background:var(--red);border-color:var(--red-bright);color:#fff;box-shadow:0 0 18px rgba(220,38,38,0.35)}
+.gal-search-wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gal-search{
+  padding:8px 14px;border-radius:999px;border:1px solid var(--g3);
+  background:rgba(0,0,0,0.45);color:#fff;font-size:0.78rem;outline:none;min-width:190px;
+}
+.gal-search:focus{border-color:var(--blue-soft)}
+
+.gal-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;
+}
+.gal-card{
+  border-radius:var(--r16);overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+  background:linear-gradient(160deg,#141118,#0b0d16);
+  display:flex;flex-direction:column;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.gal-card:hover{
+  transform:translateY(-6px);border-color:rgba(239,68,68,0.52);
+  box-shadow:0 20px 48px rgba(0,0,0,0.6),0 0 24px rgba(220,38,38,0.14);
+}
+.gal-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#07070c}
+.gal-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.gal-card:hover .gal-media img{transform:scale(1.06)}
+.gal-overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,5,9,0.88) 100%);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:12px;
+  opacity:0;transition:opacity .25s ease;
+}
+.gal-card:hover .gal-overlay,.gal-card:focus-within .gal-overlay{opacity:1}
+.gal-cat-badge{
+  position:absolute;top:10px;left:10px;
+  font-family:var(--fm);font-size:0.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;
+  background:rgba(7,7,11,0.82);border:1px solid rgba(239,68,68,0.45);color:#fecaca;
+  padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.gal-body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+.gal-body strong{font-size:0.96rem;color:#fff;margin-bottom:5px;display:block}
+.gal-body p{font-size:0.78rem;color:var(--sub);line-height:1.55;margin-bottom:10px;flex:1}
+.alt-tag{
+  display:inline-flex;align-items:center;gap:5px;width:fit-content;
+  font-family:var(--fm);font-size:0.58rem;padding:4px 9px;border-radius:6px;
+  background:rgba(37,99,235,0.14);border:1px solid rgba(96,165,250,0.3);color:#bfdbfe;
+}
+.gal-tip{
+  margin-top:18px;width:100%;padding:14px 18px;border-radius:var(--r12);
+  background:rgba(15,17,28,0.82);border:1px dashed rgba(96,165,250,0.35);
+  font-size:0.78rem;color:var(--body);line-height:1.6;
+}
+.gal-tip code{font-family:var(--fm);color:#fca5a5;background:rgba(220,38,38,0.14);padding:1px 5px;border-radius:4px}
+
+/* ═══════════════════════════════════════════
+   SLIDE 4 — REGISTRATION + FRONT WELCOMING + PROFILE DASHBOARD
+═══════════════════════════════════════════ */
+.reg-mode-bar{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:20px;width:100%;
+}
+.rmode-btn{
+  padding:9px 18px;border-radius:999px;font-size:0.8rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.04);color:var(--body);transition:all .2s;
+}
+.rmode-btn.active{
+  background:linear-gradient(135deg,#dc2626,#7f1d1d);
+  border-color:var(--red-bright);color:#fff;box-shadow:0 6px 24px rgba(220,38,38,0.35);
+}
+
+.reg-view{display:none;width:100%}
+.reg-view.active{display:block}
+
+/* Front Welcoming + Expanded Registration Split */
+.reg-split{
+  display:grid;grid-template-columns:0.88fr 1.32fr;gap:20px;align-items:start;width:100%;
+}
+.welcome-panel{
+  border-radius:var(--r20);padding:26px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(37,99,235,0.28), transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(220,38,38,0.32), transparent 55%),
+    linear-gradient(160deg,#1a0a0d 0%,#0b0d17 100%);
+  border:1px solid rgba(239,68,68,0.34);
+  box-shadow:0 20px 54px rgba(0,0,0,0.56);
+  display:flex;flex-direction:column;gap:16px;
+}
+.welcome-banner-img{
+  width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:var(--r12);
+  border:1px solid rgba(255,255,255,0.14);display:block;
+}
+.welcome-panel h3{font-family:var(--fd);font-size:1.55rem;line-height:1.15;color:#fff}
+.welcome-panel p{font-size:0.84rem;color:var(--body);line-height:1.6}
+.perk-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.perk-list li{
+  display:flex;align-items:flex-start;gap:9px;font-size:0.8rem;color:var(--body);
+  background:rgba(255,255,255,0.04);border:1px solid var(--g2);padding:9px 12px;border-radius:10px;
+}
+.wp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wp-stat{background:rgba(0,0,0,0.36);border:1px solid var(--g2);border-radius:10px;padding:11px;text-align:center}
+.wp-stat strong{display:block;font-size:1.2rem;color:var(--red-soft);font-family:var(--fd)}
+.wp-stat span{font-family:var(--fm);font-size:0.56rem;color:var(--sub);text-transform:uppercase}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ff{display:flex;flex-direction:column;gap:6px}
+.ff.full{grid-column:span 2}
+.ff label{font-size:0.74rem;font-weight:700;color:var(--body);display:flex;align-items:center;justify-content:space-between}
+.req{color:var(--red-bright)}
+.ff input,.ff select,.ff textarea{
+  width:100%;padding:10px 13px;border-radius:var(--r8);
+  border:1.5px solid var(--g2);background:rgba(0,0,0,0.42);
+  color:#fff;font-family:var(--fh);font-size:0.86rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.ff select option{background:#0f111a;color:#fff}
+.ff input:focus,.ff select:focus,.ff textarea:focus{
+  border-color:var(--red-bright);box-shadow:0 0 0 3px rgba(239,68,68,0.16);
+}
+.ff input.invalid,.ff select.invalid,.ff textarea.invalid{border-color:#f97316}
+.ff input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.75);cursor:pointer}
+.field-err{font-size:0.68rem;color:#fb923c;min-height:14px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:42px}
+.pw-btn{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--sub);cursor:pointer;font-size:0.95rem;padding:2px;
+}
+.pw-strength{height:5px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;margin-top:2px}
+.pw-strength-fill{height:100%;width:0%;transition:width .25s,background .25s}
+.pw-label{font-family:var(--fm);font-size:0.6rem;color:var(--sub)}
+
+.interest-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ichip{
+  padding:5px 11px;border-radius:999px;font-size:0.72rem;font-weight:600;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.04);color:var(--body);cursor:pointer;
+  transition:all .16s;
+}
+.ichip.selected{background:rgba(220,38,38,0.25);border-color:var(--red-bright);color:#fff}
+
+.photo-upload-row{display:flex;align-items:center;gap:12px}
+.upload-preview{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(135deg,#dc2626,#1e3a8a);display:flex;align-items:center;justify-content:center;
+  font-weight:800;border:2px solid rgba(255,255,255,0.2);
+}
+.upload-preview img{width:100%;height:100%;object-fit:cover}
+.check-row{display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--body);cursor:pointer}
+.check-row input{width:16px;height:16px;accent-color:var(--red-bright)}
+.demo-note{
+  font-family:var(--fm);font-size:0.62rem;color:var(--sub);
+  background:rgba(37,99,235,0.1);border:1px solid rgba(96,165,250,0.25);
+  border-radius:8px;padding:8px 11px;line-height:1.5;
+}
+
+/* Integrated Profile Dashboard */
+.dash-hero{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+  padding:24px;border-radius:var(--r20);margin-bottom:18px;
+  background:
+    radial-gradient(circle at 86% 20%, rgba(37,99,235,0.26), transparent 46%),
+    linear-gradient(135deg,#21090c 0%,#0c0e19 100%);
+  border:1px solid rgba(239,68,68,0.38);
+}
+.dash-user{display:flex;align-items:center;gap:16px}
+.dash-avatar{
+  width:78px;height:78px;border-radius:22px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,#dc2626,#7f1d1d 55%,#1d4ed8);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-size:1.75rem;font-weight:900;color:#fff;
+  border:2px solid rgba(255,255,255,0.22);box-shadow:0 10px 30px rgba(220,38,38,0.35);
+}
+.dash-avatar img{width:100%;height:100%;object-fit:cover}
+.dash-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{
+  background:rgba(16,16,24,0.86);border:1px solid var(--g2);border-radius:var(--r12);padding:14px;
+}
+.kpi strong{display:block;font-family:var(--fd);font-size:1.45rem;color:#fff}
+.kpi span{font-family:var(--fm);font-size:0.56rem;color:var(--sub);text-transform:uppercase;letter-spacing:.8px}
+.dir-table{width:100%;border-collapse:collapse;font-size:0.78rem;margin-top:10px}
+.dir-table th,.dir-table td{
+  padding:9px 8px;text-align:left;border-bottom:1px solid var(--g2);
+}
+.dir-table th{font-family:var(--fm);font-size:0.58rem;color:var(--sub);text-transform:uppercase;letter-spacing:1px}
+.progress-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.prog-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--g2);border-radius:10px;padding:9px 12px;
+  font-size:0.8rem;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 5 — OUTRO & COMPLETE SUMMARY
+═══════════════════════════════════════════ */
+.outro-hero{
+  width:100%;border-radius:var(--r24);padding:32px;text-align:center;margin-bottom:20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(220,38,38,0.28), transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(37,99,235,0.26), transparent 50%),
+    linear-gradient(150deg,#15090d 0%,#080a12 100%);
+  border:1px solid rgba(239,68,68,0.34);
+  box-shadow:0 22px 58px rgba(0,0,0,0.6);
+}
+.score-ring-box{
+  display:inline-flex;align-items:baseline;gap:8px;margin:14px auto;
+  padding:12px 26px;border-radius:999px;
+  background:rgba(220,38,38,0.16);border:1px solid rgba(239,68,68,0.45);
+}
+.score-ring-box strong{font-family:var(--fd);font-size:2.3rem;color:#fca5a5}
+.score-ring-box span{font-family:var(--fm);font-size:0.82rem;color:var(--body)}
+.outro-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+
+.summary-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;margin-bottom:20px;
+}
+.sum-card{
+  background:rgba(16,16,24,0.88);border:1px solid var(--g2);border-radius:var(--r16);padding:18px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.sum-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sum-card h4{font-size:0.94rem;color:#fff}
+.sum-card p{font-size:0.79rem;color:var(--sub);line-height:1.55}
+
+.sitemap-wrap{width:100%;overflow-x:auto}
+.sitemap-table{width:100%;border-collapse:collapse;font-size:0.8rem;min-width:600px}
+.sitemap-table th,.sitemap-table td{
+  padding:11px 12px;text-align:left;border-bottom:1px solid var(--g2);vertical-align:top;
+}
+.sitemap-table th{
+  font-family:var(--fm);font-size:0.62rem;color:var(--red-soft);text-transform:uppercase;letter-spacing:1.2px;
+  background:rgba(255,255,255,0.03);
+}
+.outro-footer{
+  width:100%;text-align:center;margin-top:18px;padding:18px;border-top:1px solid var(--g2);
+  font-size:0.78rem;color:var(--sub);
+}
+
+/* ═══════════════════════════════════════════
+   ARROWS, DOTS, MODALS, DRAWER & TOAST
+═══════════════════════════════════════════ */
+.arrow-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:30}
+.arrow-left{left:10px}
+.arrow-right{right:10px}
+.arrow-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(239,68,68,0.38);
+  background:rgba(10,10,16,0.82);color:#fff;font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
+  transition:all .2s;
+}
+.arrow-btn:hover{background:var(--red);transform:scale(1.08)}
+.arrow-btn:disabled{opacity:.22;pointer-events:none}
+
+.dots{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:30;padding:6px 12px;border-radius:999px;
+  background:rgba(7,7,11,0.72);backdrop-filter:blur(8px);border:1px solid var(--g2);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.22);cursor:pointer;transition:all .28s}
+.dot.active{width:24px;border-radius:999px;background:linear-gradient(90deg,var(--red-bright),var(--blue-soft))}
+
+/* Slide-over Global Profile Dashboard Drawer */
+.drawer-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.68);backdrop-filter:blur(4px);
+  z-index:300;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:310;
+  background:linear-gradient(175deg,#120c10 0%,#080a12 100%);
+  border-left:1px solid rgba(239,68,68,0.38);
+  padding:22px;overflow-y:auto;transform:translateX(102%);transition:transform .3s ease;
+  display:flex;flex-direction:column;gap:16px;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--g2);padding-bottom:12px}
+
+/* Modals (Lightbox, Fullscreen Semantic, Add Photo) */
+.modal{
+  position:fixed;inset:0;z-index:400;background:rgba(3,4,8,0.88);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:860px;max-height:92vh;overflow-y:auto;
+  background:#0d0e16;border:1px solid rgba(239,68,68,0.38);border-radius:var(--r20);
+  padding:22px;position:relative;box-shadow:0 30px 90px rgba(0,0,0,0.8);
+}
+.modal-box.wide{max-width:1040px}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--g3);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;
+  font-size:1rem;z-index:5;
+}
+.modal-close:hover{background:var(--red)}
+.lb-img{width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:#050508;display:block;margin-bottom:14px}
+
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:linear-gradient(135deg,#1d0a0d,#0b132b);
+  border:1px solid rgba(239,68,68,0.45);color:#fff;
+  padding:11px 22px;border-radius:999px;font-size:0.82rem;font-weight:700;
+  box-shadow:0 12px 36px rgba(0,0,0,0.65);z-index:500;opacity:0;pointer-events:none;
+  transition:all .28s ease;max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:920px){
+  .hero-grid,.gal-hero,.reg-split,.dash-grid,.hist-intro-wrap,.sem-main{grid-template-columns:1fr}
+  .bento-grid{grid-template-columns:1fr 1fr}
+  .bento-card.wide{grid-column:span 2}
+  .gal-grid{grid-template-columns:1fr 1fr}
+  .stat-strip,.dash-kpis{grid-template-columns:1fr 1fr}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .topbar{padding:0 12px;height:54px}
+  .pill-pts{display:none}
+  .tab-pts{display:none}
+  .tab-label{font-size:0.58rem}
+  .section{padding:18px 12px 62px}
+  .hero-main{padding:24px 18px}
+  .bento-grid,.gal-grid,.hist-records,.form-grid,.sem-view-grid,.sem-mini-gal{grid-template-columns:1fr}
+  .bento-card.wide,.ff.full,.sem-card.span2{grid-column:span 1}
+  .hist-paper{padding:24px 18px}
+  .hist-folio{padding:10px}
+  .sem-header,.sem-main,.sem-footer{padding-left:16px;padding-right:16px}
+  .arrow-nav{display:none}
+}
+@media print{
+  body{overflow:visible;height:auto;background:#fff;color:#000}
+  .bg-ambient,.topbar,.nav-wrap,.arrow-nav,.dots,.toast,.modal,.drawer,.drawer-backdrop,.outro-actions{display:none !important}
+  .track{display:block;width:100%;transform:none !important}
+  .section{display:none}
+  #act5{display:block;width:100%;overflow:visible;padding:0}
+  .outro-hero,.sum-card,.card{background:#fff !important;color:#000 !important;border:1px solid #999 !important;box-shadow:none !important}
+  .sum-card h4,.sum-card p,.sitemap-table td,.sitemap-table th{color:#000 !important}
+}
+</style>
+</head>
+<body>
+<div class="bg-ambient" aria-hidden="true"></div>
+
+<!-- ════════ TOPBAR ════════ -->
+<header class="topbar">
+  <button type="button" class="brand" onclick="goTo(0)" aria-label="Go to Intro Landing Page">
+    <div class="avatar" id="topAvatar">GL</div>
+    <div>
+      <div class="brand-name" id="topName">Gimbert Ludovice</div>
+      <div class="brand-sub" id="topSub">BSIT · 1ST YEAR · 2026</div>
+    </div>
+  </button>
+  <div class="topbar-actions">
+    <span class="pill-pts pill-prog" id="topProgress">Visited: 1/6</span>
+    <span class="pill-pts">Score: <strong>90 pts</strong></span>
+    <button type="button" class="pill-btn pill-dash" onclick="openDrawer()">
+      👤 <span>Dashboard</span>
+    </button>
+  </div>
+</header>
+
+<!-- ════════ NAVIGATION TABS ════════ -->
+<nav class="nav-wrap" id="navTabs" aria-label="Portfolio Navigation">
+  <button type="button" class="tab active" onclick="goTo(0)">
+    <span class="tab-icon">🚀</span>
+    <span class="tab-label">Intro</span>
+    <span class="tab-pts">Landing Page</span>
+  </button>
+  <button type="button" class="tab" onclick="goTo(1)">
+    <span class="tab-icon">📜</span>
+    <span class="tab-label">About Me</span>
+    <span class="tab-pts">Act.1 · 20pts</span>
+  </button>
+  <button type="button" class="tab" onclick="goTo(2)">
+    <span class="tab-icon">🏷️</span>
+    <span class="tab-label">Semantic</span>
+    <span class="tab-pts">Act.2 · 20pts</span>
+  </button>
+  <button type="button" class="tab" onclick="goTo(3)">
+    <span class="tab-icon">🖼️</span>
+    <span class="tab-label">Gallery</span>
+    <span class="tab-pts">Act.3 · 30pts</span>
+  </button>
+  <button type="button" class="tab" onclick="goTo(4)">
+    <span class="tab-icon">📝</span>
+    <span class="tab-label">Register</span>
+    <span class="tab-pts">Act.4 · 20pts</span>
+  </button>
+  <button type="button" class="tab" onclick="goTo(5)">
+    <span class="tab-icon">🏁</span>
+    <span class="tab-label">Outro</span>
+    <span class="tab-pts">Full Summary</span>
+  </button>
+  <div class="tab-ink" id="tabInk"></div>
+</nav>
+
+<!-- ════════ MAIN SLIDE VIEWPORT ════════ -->
+<div class="viewport">
+  <div class="track" id="track">
+
+    <!-- ══════════ SLIDE 0: INTRO LANDING PAGE ══════════ -->
+    <section class="section" id="act0">
+      <div class="section-inner">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-badge"><span class="hero-dot"></span> BSIT 1st Year Portfolio · 2026</div>
+            <h1 class="hero-title">Welcome to <span>Gimbert Ludovice’s</span> Web Showcase</h1>
+            <p class="hero-sub">
+              An upgraded interactive HTML5, CSS3, and JavaScript capstone portfolio combining a
+              <strong>historical chronicle biography</strong>, an <strong>openable semantic website</strong>,
+              a <strong>filterable gallery landing page with real &lt;img&gt; markup</strong>, and a
+              <strong>full Student Registration &amp; Profile Dashboard</strong>.
+            </p>
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-primary" onclick="goTo(1)">Start Exploring →</button>
+              <button type="button" class="btn btn-blue" onclick="openDrawer()">Open Profile Dashboard</button>
+              <button type="button" class="btn btn-ghost" onclick="goTo(4);setRegMode('register')">Register Student</button>
+            </div>
+            <div class="hero-meta">
+              <span class="chip chip-red">Red &amp; Black Edition</span>
+              <span class="chip chip-blue">Subtle Blue Ambient Glow</span>
+              <span class="chip chip-ok">90 / 90 Graded Pts</span>
+              <span class="chip">Mobile &amp; Web Development</span>
+            </div>
+          </div>
+
+          <aside class="hero-profile" aria-label="Active Profile Snapshot">
+            <div>
+              <div class="micro">Active Index Profile</div>
+              <div class="hp-top">
+                <div class="hp-avatar" id="heroAvatar">GL</div>
+                <div>
+                  <div class="hp-name" id="heroName">Gimbert Ludovice</div>
+                  <div class="hp-role" id="heroRole">BSIT · 1st Year · Portfolio Owner</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hp-progress">
+              <div class="hp-prog-head">
+                <span>Tour Progress</span>
+                <span id="heroProgPct">17%</span>
+              </div>
+              <div class="prog-bar"><div class="prog-fill" id="heroProgFill" style="width:17%"></div></div>
+            </div>
+
+            <div class="hp-mini-stats">
+              <div class="hp-stat">
+                <strong id="heroRegCount">1</strong>
+                <span>Registered Profiles</span>
+              </div>
+              <div class="hp-stat">
+                <strong id="heroVisitedNum">1/6</strong>
+                <span>Pages Viewed</span>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="goTo(4);setRegMode('dashboard')">Full Dashboard</button>
+              <button type="button" class="btn btn-ghost btn-sm" style="flex:1" onclick="goTo(5)">View Summary</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-tile"><strong>4</strong><span>Core Graded Activities</span></div>
+          <div class="stat-tile"><strong>90 pts</strong><span>Total Project Score</span></div>
+          <div class="stat-tile"><strong>6</strong><span>Interactive Portfolio Sections</span></div>
+          <div class="stat-tile"><strong>100%</strong><span>Responsive Single-File App</span></div>
+        </div>
+
+        <div class="section-head" style="margin-bottom:14px">
+          <div class="eyebrow">Explore Inside</div>
+          <h2 class="section-title" style="font-size:1.55rem">What’s Inside This Website</h2>
+        </div>
+
+        <div class="bento-grid">
+          <button type="button" class="bento-card" onclick="goTo(1)">
+            <div class="bento-top"><span class="bento-ico">📜</span><span class="chip chip-red">Act 1 · 20 pts</span></div>
+            <h3>About Me (Historical Style)</h3>
+            <p>Archival parchment folio with Roman headers, drop cap, personal timeline, hobbies, and crimson wax seal.</p>
+            <span class="bento-link">Open Chronicle →</span>
+          </button>
+
+          <button type="button" class="bento-card" onclick="goTo(2)">
+            <div class="bento-top"><span class="bento-ico">🏷️</span><span class="chip chip-blue">Act 2 · 20 pts</span></div>
+            <h3>Interactive Semantic HTML5</h3>
+            <p>Fully openable mini-website with working navigation tabs, Tag X-Ray Outline, Fullscreen Reader, and HTML source viewer.</p>
+            <span class="bento-link">Open Semantic Page →</span>
+          </button>
+
+          <button type="button" class="bento-card" onclick="goTo(3)">
+            <div class="bento-top"><span class="bento-ico">🖼️</span><span class="chip chip-red">Act 3 · 30 pts</span></div>
+            <h3>Gallery Landing Page</h3>
+            <p>Real &lt;img&gt; cards, hero banner, category filters, lightbox zoom, and live photo upload/replacement saved locally.</p>
+            <span class="bento-link">Launch Gallery →</span>
+          </button>
+
+          <button type="button" class="bento-card wide" onclick="goTo(4)">
+            <div class="bento-top"><span class="bento-ico">📝</span><span class="chip chip-ok">Act 4 · 20 pts + Dashboard</span></div>
+            <h3>Student Registration, Front Welcoming &amp; Profile Dashboard</h3>
+            <p>Expanded working form with validation, auto-age calculation, password strength meter, Sign In, localStorage accounts directory, and an integrated Profile Dashboard directly accessible inside Registration and from the Topbar.</p>
+            <span class="bento-link">Open Registration Portal →</span>
+          </button>
+
+          <button type="button" class="bento-card" onclick="goTo(5)">
+            <div class="bento-top"><span class="bento-ico">🏁</span><span class="chip chip-blue">Outro</span></div>
+            <h3>Complete Summary</h3>
+            <p>Full recap of every requested upgrade, sitemap table, total score breakdown, copy &amp; print summary controls.</p>
+            <span class="bento-link">Read Full Summary →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SLIDE 1: ABOUT ME (HISTORICAL CHRONICLE STYLE) ══════════ -->
+    <section class="section" id="act1">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">Activity 1 · 20 Points</div>
+          <h2 class="section-title">The Historical Chronicle</h2>
+          <p class="section-desc">Personal introduction styled as an archival parchment folio and historical biography</p>
+        </div>
+
+        <div class="hist-folio">
+          <article class="hist-paper">
+            <span class="hist-corner hc-tl" aria-hidden="true"></span>
+            <span class="hist-corner hc-tr" aria-hidden="true"></span>
+            <span class="hist-corner hc-bl" aria-hidden="true"></span>
+            <span class="hist-corner hc-br" aria-hidden="true"></span>
+
+            <header class="hist-header">
+              <div class="hist-roman">Folio I · Archives of Information Technology · A.D. MMXXVI</div>
+              <h1 class="hist-name">Gimbert Ludovice</h1>
+              <p class="hist-subtitle">First-Year Scholar · Bachelor of Science in Information Technology</p>
+            </header>
+
+            <div class="hist-intro-wrap">
+              <p class="hist-lead">
+                Hi! My name is <strong>Gimbert Ludovice</strong>, and I am a current first-year college
+                student with an enduring passion for technology, website building, and problem-solving.
+                I take pride in learning something new each day, holding fast to the belief that education
+                is the enduring key to achieving my dreams. Hardworking, curious, and steadfast, I stand
+                ready to meet every new challenge set before me on the path toward mastery.
+              </p>
+
+              <aside class="hist-stamp-card" aria-label="Archival Summary Record">
+                <div class="hist-stamp-label">Archival Record</div>
+                <div class="hist-stat-row"><strong>Anno</strong>2026 · 1st Year</div>
+                <div class="hist-stat-row"><strong>Order / Course</strong>BSIT Scholar</div>
+                <div class="hist-stat-row"><strong>Discipline</strong>Mobile &amp; Web Dev</div>
+                <div class="hist-stat-row"><strong>Primary Craft</strong>Java · HTML5 · CSS3</div>
+              </aside>
+            </div>
+
+            <div class="hist-records">
+              <div class="hist-box">
+                <div class="hist-box-title">I. Course &amp; Academic Track</div>
+                <p>Bachelor of Science in Information Technology — Specialized in Mobile and Website Development, building accessible and functional modern web interfaces.</p>
+              </div>
+              <div class="hist-box">
+                <div class="hist-box-title">II. Pursuits &amp; Favorite Pastimes</div>
+                <p>Playing strategic chess, coding in Java, crafting pages with HTML5 &amp; CSS3, and unraveling complex logic puzzles.</p>
+              </div>
+              <div class="hist-box">
+                <div class="hist-box-title">III. Personal Guiding Creed</div>
+                <p>“Education is the key to achieving dreams.” Consistency, curiosity, and honest craftsmanship turn small exercises into lasting expertise.</p>
+              </div>
+              <div class="hist-box">
+                <div class="hist-box-title">IV. Future Ambition</div>
+                <p>To rise as a skilled full-stack developer—advancing from semantic HTML foundations into JavaScript, React, Vue, and complete mobile applications.</p>
+              </div>
+            </div>
+
+            <h3 class="hist-timeline-head">✦ Chronicle of Progress ✦</h3>
+            <div class="hist-timeline">
+              <div class="tl-item">
+                <span class="tl-era">Chapter I · Foundations</span>
+                <h4>Curiosity for Logic &amp; Strategy</h4>
+                <p>Developed analytical thinking through chess matches, logic puzzles, and exploring how everyday digital tools operate behind the screen.</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-era">Chapter II · First Lines of Code</span>
+                <h4>Entering Programming &amp; Markup</h4>
+                <p>Began writing structured programs in Java alongside foundational web documents in HTML5 and visual styling with CSS3.</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-era">Chapter III · A.D. 2026</span>
+                <h4>BSIT First-Year Capstone Showcase</h4>
+                <p>Completed four graded HTML5 web activities totaling 90 points—bringing together biography, semantics, visual gallery design, and form validation.</p>
+              </div>
+              <div class="tl-item">
+                <span class="tl-era">Chapter IV · The Horizon</span>
+                <h4>Journey to Full-Stack Developer</h4>
+                <p>Committed to mastering modern JavaScript frameworks, responsive architecture, databases, and mobile application development in the years ahead.</p>
+              </div>
+            </div>
+
+            <footer class="hist-footer">
+              <div class="wax-wrap">
+                <div class="wax-seal" aria-hidden="true">GL</div>
+                <div>
+                  <div class="sig-text">Gimbert Ludovice</div>
+                  <div class="sig-sub">Inscribed for HTML5 Activity 1 · BSIT 1st Year</div>
+                </div>
+              </div>
+              <div class="archival-stamp">VERIFIED FOLIO · MMXXVI</div>
+            </footer>
+          </article>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="goTo(0)">← Back to Landing</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="goTo(2)">Continue to Semantic Page →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SLIDE 2: SEMANTIC HTML5 PAGE ══════════ -->
+    <section class="section" id="act2">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">Activity 2 · 20 Points</div>
+          <h2 class="section-title">Interactive Semantic HTML5 Page</h2>
+          <p class="section-desc">Click every link inside the webpage to open real sub-pages, inspect semantic tags with X-Ray mode, or open it full screen</p>
+        </div>
+
+        <div class="sem-toolbar">
+          <div class="sem-toolbar-group">
+            <button type="button" class="btn btn-blue btn-sm" id="xrayBtn" onclick="toggleXray()">🔍 X-Ray Semantic Tags: OFF</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openSemFullscreen()">⛶ Open Full Webpage</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="toggleSemSource()">&lt;/&gt; View HTML Source</button>
+          </div>
+          <span class="chip chip-ok">All Nav Links Fixed &amp; Working</span>
+        </div>
+
+        <div class="sem-shell" id="semShell">
+          <div class="browser-chrome">
+            <div class="bc-dots"><span></span><span></span><span></span></div>
+            <div class="bc-url" id="semUrlBar">https://gimbertludovice-sketch.github.io/gimbert-it-portfolio/semantic.html#profile</div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="openSemFullscreen()" title="Expand">↗</button>
+          </div>
+
+          <div class="sem-doc" id="semDoc">
+            <header class="sem-header" data-sem="header">
+              <div>
+                <h1>Gimbert Ludovice</h1>
+                <p>BS Information Technology — 1st Year Level</p>
+              </div>
+              <div class="sem-code-mark" aria-hidden="true">&lt;/&gt;</div>
+            </header>
+
+            <nav class="sem-nav" data-sem="nav" aria-label="Semantic Mini Site Navigation">
+              <a class="active" data-spage="profile" onclick="openSemPage('profile',this)">Profile</a>
+              <a data-spage="about" onclick="openSemPage('about',this)">About Me</a>
+              <a data-spage="gallery" onclick="openSemPage('gallery',this)">Gallery</a>
+              <a data-spage="register" onclick="openSemPage('register',this)">Register</a>
+              <a data-spage="goals" onclick="openSemPage('goals',this)">Goals</a>
+              <a data-spage="contact" onclick="openSemPage('contact',this)">Contact</a>
+            </nav>
+
+            <main class="sem-main" data-sem="main">
+              <div id="semMainContent"></div>
+              <aside class="sem-aside" data-sem="aside" aria-label="Quick Academic Details">
+                <span class="sem-tag-badge">&lt;aside&gt;</span>
+                <h3 style="font-size:0.9rem;color:#fff">Semantic Checklist</h3>
+                <ul>
+                  <li>Document Role <span>HTML5</span></li>
+                  <li>Landmarks <span>7 Tags</span></li>
+                  <li>Accessibility <span>ARIA + Alt</span></li>
+                  <li>Footer Fix <span>CSS Center</span></li>
+                  <li>Active View <span id="semViewLabel">Profile</span></li>
+                </ul>
+                <button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:14px" onclick="goTo(3)">Jump to Full Gallery →</button>
+              </aside>
+            </main>
+
+            <footer class="sem-footer" data-sem="footer">
+              <p>Bachelor of Science in Information Technology — 1st Year Level · <time datetime="2026">2026</time> · Centered cleanly with CSS (replacing deprecated &lt;center&gt;)</p>
+            </footer>
+          </div>
+        </div>
+
+        <div class="sem-code-box" id="semCodeBox">
+          <div class="sem-code-head">
+            <span>Clean Semantic HTML5 Blueprint (semantic.html)</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copySemCode()">Copy Code</button>
+          </div>
+          <pre id="semSourcePre"></pre>
+        </div>
+
+        <div class="tag-shelf-wrap">
+          <div class="tag-shelf" id="tagShelf">
+            <button type="button" class="tag-btn active" onclick="explainTag('header',this)">&lt;header&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('nav',this)">&lt;nav&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('main',this)">&lt;main&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('section',this)">&lt;section&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('article',this)">&lt;article&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('aside',this)">&lt;aside&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('figure',this)">&lt;figure&gt;</button>
+            <button type="button" class="tag-btn" onclick="explainTag('footer',this)">&lt;footer&gt;</button>
+            <button type="button" class="tag-btn blue" onclick="explainTag('aria-label',this)">aria-label</button>
+            <button type="button" class="tag-btn blue" onclick="explainTag('time',this)">&lt;time&gt;</button>
+            <button type="button" class="tag-btn blue" onclick="explainTag('center',this)">&lt;center&gt; (Fixed)</button>
+          </div>
+          <div class="tag-info" id="tagInfo">
+            <strong>&lt;header&gt;</strong> — Holds introductory content such as the page title, identity logo, or hero heading for the document or section.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SLIDE 3: GALLERY LANDING PAGE ══════════ -->
+    <section class="section" id="act3">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">Activity 3 · 30 Points</div>
+          <h2 class="section-title">Technology Gallery Landing Page</h2>
+          <p class="section-desc">Real &lt;img&gt; gallery cards with alt attributes, category filters, lightbox viewer, and live photo upload</p>
+        </div>
+
+        <div class="gal-hero">
+          <div>
+            <span class="chip chip-red" style="margin-bottom:10px">Featured Visual Collection</span>
+            <h3>Modern Tech &amp; Innovation Showcase</h3>
+            <p>
+              Built as a full gallery landing page using semantic <code>&lt;figure&gt;</code>,
+              <code>&lt;figcaption&gt;</code>, and genuine <code>&lt;img src alt&gt;</code> elements.
+              Click any card to inspect it full screen, or upload your own real <code>.jpg/.png</code>
+              photos directly into the gallery.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openAddPhotoModal()">＋ Add Photo Card</button>
+              <button type="button" class="btn btn-blue btn-sm" onclick="openLightbox(0)">Inspect Featured Image</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="resetGalleryImages()">↺ Reset Defaults</button>
+            </div>
+          </div>
+          <div class="gal-hero-img-wrap">
+            <img id="galHeroImg" alt="Featured Web Development and AI showcase visual" />
+          </div>
+        </div>
+
+        <div class="gal-controls">
+          <div class="filter-pills" id="galFilters">
+            <button type="button" class="fpill active" onclick="filterGallery('All',this)">All</button>
+            <button type="button" class="fpill" onclick="filterGallery('Web Dev',this)">Web Dev</button>
+            <button type="button" class="fpill" onclick="filterGallery('AI / ML',this)">AI / ML</button>
+            <button type="button" class="fpill" onclick="filterGallery('Mobile Dev',this)">Mobile Dev</button>
+            <button type="button" class="fpill" onclick="filterGallery('UI / UX',this)">UI / UX</button>
+            <button type="button" class="fpill" onclick="filterGallery('Database',this)">Database</button>
+            <button type="button" class="fpill" onclick="filterGallery('Security',this)">Security</button>
+          </div>
+          <div class="gal-search-wrap">
+            <input type="search" class="gal-search" id="galSearch" placeholder="Search title or alt text..." oninput="renderGallery()"/>
+            <span class="chip" id="galCountChip">6 Images</span>
+          </div>
+        </div>
+
+        <div class="gal-grid" id="galGrid"></div>
+
+        <div class="gal-tip">
+          <strong>📸 Paano ilagay ang sariling camera/stock JPG files sa GitHub Pages?</strong>
+          Naka-embed na bilang real <code>&lt;img src="data:image/svg+xml;..."&gt;</code> visuals ang code na ito para hindi kailanman mag-error/404 offline o online. Pwede mo ring gamitin ang <strong>Replace Photo</strong> button sa bawat card para mag-upload ng totoong photo (saved sa browser), o gumawa ng folder na <code>images/</code> sa repo mo at palitan ang image path ng <code>images/web-dev.jpg</code>, <code>images/ai.jpg</code>, atbp.
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SLIDE 4: REGISTRATION + FRONT WELCOMING + PROFILE DASHBOARD ══════════ -->
+    <section class="section" id="act4">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">Activity 4 · 20 Points + Integrated Dashboard</div>
+          <h2 class="section-title">Student Registration Portal</h2>
+          <p class="section-desc">Front welcoming experience, working account registration &amp; sign in, and full student Profile Dashboard</p>
+        </div>
+
+        <div class="reg-mode-bar">
+          <button type="button" class="rmode-btn active" id="rmBtn-register" onclick="setRegMode('register')">✨ Welcome &amp; Register</button>
+          <button type="button" class="rmode-btn" id="rmBtn-login" onclick="setRegMode('login')">🔑 Sign In</button>
+          <button type="button" class="rmode-btn" id="rmBtn-dashboard" onclick="setRegMode('dashboard')">📊 Profile Dashboard</button>
+        </div>
+
+        <!-- VIEW 1: FRONT WELCOMING + EXPANDED FORM -->
+        <div class="reg-view active" id="regView-register">
+          <div class="reg-split">
+            <div class="welcome-panel">
+              <img id="welcomeBannerImg" class="welcome-banner-img" alt="Student portal welcoming hero graphic"/>
+              <span class="chip chip-red" style="width:fit-content">Front Welcoming · BSIT Portal 2026</span>
+              <h3>Welcome, Future Developer!</h3>
+              <p>
+                Mag-register dito para ma-unlock ang iyong personal <strong>Profile Dashboard</strong> sa loob ng
+                portfolio index. Lahat ng detalye, progress tracking, at custom avatar ay agad magre-reflect
+                sa topbar at landing page.
+              </p>
+
+              <ul class="perk-list">
+                <li><span>✅</span><span><strong>Instant Profile Sync:</strong> Lalabas ang pangalan at photo mo sa Intro at Topbar.</span></li>
+                <li><span>✅</span><span><strong>Live Progress Tracker:</strong> Sinusubaybayan ang nabisita mong portfolio sections.</span></li>
+                <li><span>✅</span><span><strong>Full CRUD Directory:</strong> Mag-edit, mag-switch, mag-export ng JSON, o mag-delete ng test accounts.</span></li>
+              </ul>
+
+              <div class="wp-stats">
+                <div class="wp-stat"><strong id="wpTotalReg">1</strong><span>Accounts Saved</span></div>
+                <div class="wp-stat"><strong>4 Steps</strong><span>Validated Fields</span></div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-blue btn-sm" style="flex:1" onclick="autofillDemo()">Autofill Gimbert Demo</button>
+                <button type="button" class="btn btn-ghost btn-sm" style="flex:1" onclick="setRegMode('dashboard')">View Dashboard →</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="micro">Student Registration Form</div>
+              <h3 style="font-family:var(--fd);font-size:1.55rem;margin-bottom:4px">Create Student Account</h3>
+              <p style="font-size:0.82rem;color:var(--sub);margin-bottom:18px">Complete all required fields marked with <span class="req">*</span>.</p>
+
+              <form id="regForm" onsubmit="handleRegister(event)" novalidate>
+                <div class="form-grid">
+                  <div class="ff">
+                    <label for="fn">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fn" placeholder="e.g. Gimbert Ludovice" required/>
+                    <span class="field-err" id="err-fn"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="sid">
+                      <span>Student ID <span class="req">*</span></span>
+                      <button type="button" style="background:none;border:none;color:var(--blue-soft);cursor:pointer;font-size:0.65rem;font-family:var(--fm)" onclick="genStudentId()">Generate</button>
+                    </label>
+                    <input type="text" id="sid" placeholder="BSIT-2026-001" required/>
+                    <span class="field-err" id="err-sid"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="em">Email Address <span class="req">*</span></label>
+                    <input type="email" id="em" placeholder="student@email.com" required/>
+                    <span class="field-err" id="err-em"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="ph">Mobile Number</label>
+                    <input type="tel" id="ph" placeholder="09XX-XXX-XXXX"/>
+                    <span class="field-err" id="err-ph"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="db"><span>Date of Birth <span class="req">*</span></span><span id="ageLive" style="color:var(--blue-soft);font-family:var(--fm);font-size:0.64rem"></span></label>
+                    <input type="date" id="db" max="2015-12-31" oninput="updateLiveAge()" required/>
+                    <span class="field-err" id="err-db"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="gn">Gender / Pronouns</label>
+                    <select id="gn">
+                      <option value="Prefer not to say">Prefer not to say</option>
+                      <option value="Male">Male</option>
+                      <option value="Female">Female</option>
+                      <option value="Non-binary">Non-binary</option>
+                    </select>
+                    <span class="field-err"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="course">Program / Course <span class="req">*</span></label>
+                    <select id="course" required>
+                      <option value="BSIT — Mobile & Web Development">BSIT — Mobile &amp; Web Development</option>
+                      <option value="BSIT — Network & Security">BSIT — Network &amp; Security</option>
+                      <option value="BS Computer Science">BS Computer Science</option>
+                      <option value="BS Information Systems">BS Information Systems</option>
+                      <option value="Other Tech Program">Other Tech Program</option>
+                    </select>
+                    <span class="field-err"></span>
+                  </div>
+                  <div class="ff">
+                    <label for="yr">Year Level <span class="req">*</span></label>
+                    <select id="yr" required>
+                      <option value="1st Year">1st Year</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year">3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                    </select>
+                    <span class="field-err"></span>
+                  </div>
+
+                  <div class="ff full">
+                    <label>Tech Interests &amp; Skills</label>
+                    <div class="interest-chips" id="regInterests">
+                      <button type="button" class="ichip selected" onclick="this.classList.toggle('selected')">HTML5/CSS3</button>
+                      <button type="button" class="ichip selected" onclick="this.classList.toggle('selected')">JavaScript</button>
+                      <button type="button" class="ichip selected" onclick="this.classList.toggle('selected')">Java</button>
+                      <button type="button" class="ichip" onclick="this.classList.toggle('selected')">Python</button>
+                      <button type="button" class="ichip" onclick="this.classList.toggle('selected')">UI/UX</button>
+                      <button type="button" class="ichip" onclick="this.classList.toggle('selected')">AI / ML</button>
+                      <button type="button" class="ichip" onclick="this.classList.toggle('selected')">Mobile Apps</button>
+                      <button type="button" class="ichip" onclick="this.classList.toggle('selected')">Chess</button>
+                    </div>
+                  </div>
+
+                  <div class="ff full">
+                    <label for="bio">Short Bio / Goal</label>
+                    <textarea id="bio" rows="2" placeholder="Tell something about your coding goals..."></textarea>
+                  </div>
+
+                  <div class="ff full">
+                    <label>Profile Avatar Photo (Optional)</label>
+                    <div class="photo-upload-row">
+                      <div class="upload-preview" id="regPhotoPreview">GL</div>
+                      <input type="file" id="regPhotoFile" accept="image/*" style="flex:1;padding:7px" onchange="handleRegPhotoUpload(event)"/>
+                      <button type="button" class="btn btn-ghost btn-sm" onclick="clearRegPhoto()">Clear</button>
+                    </div>
+                  </div>
+
+                  <div class="ff">
+                    <label for="pw">Password <span class="req">*</span></label>
+                    <div class="pw-wrap">
+                      <input type="password" id="pw" minlength="8" placeholder="Min. 8 characters" oninput="checkPwStrength()" required/>
+                      <button type="button" class="pw-btn" onclick="togglePw('pw',this)" aria-label="Show password">👁️</button>
+                    </div>
+                    <div class="pw-strength"><div class="pw-strength-fill" id="pwFill"></div></div>
+                    <span class="pw-label" id="pwLabel">Strength: —</span>
+                    <span class="field-err" id="err-pw"></span>
+                  </div>
+
+                  <div class="ff">
+                    <label for="pw2">Confirm Password <span class="req">*</span></label>
+                    <div class="pw-wrap">
+                      <input type="password" id="pw2" minlength="8" placeholder="Repeat password" required/>
+                      <button type="button" class="pw-btn" onclick="togglePw('pw2',this)" aria-label="Show confirm password">👁️</button>
+                    </div>
+                    <span class="field-err" id="err-pw2"></span>
+                  </div>
+
+                  <div class="ff full">
+                    <label class="check-row">
+                      <input type="checkbox" id="terms"/>
+                      <span>I confirm this is a portfolio demo entry and agree to save it in local browser storage.</span>
+                    </label>
+                    <span class="field-err" id="err-terms"></span>
+                  </div>
+                </div>
+
+                <div class="demo-note" style="margin:8px 0 14px">
+                  ℹ️ <strong>Client-Side Demo Notice:</strong> Walang external server dito—lahat ng profile ay naka-save lamang sa iyong browser (<code>localStorage</code>). Gumamit ng demo password.
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:13px">🚀 Register &amp; Open Profile Dashboard</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: SIGN IN -->
+        <div class="reg-view" id="regView-login">
+          <div class="card" style="max-width:480px;margin:0 auto">
+            <div class="micro">Existing Account Access</div>
+            <h3 style="font-family:var(--fd);font-size:1.6rem;margin-bottom:6px">Sign In to Dashboard</h3>
+            <p style="font-size:0.82rem;color:var(--sub);margin-bottom:18px">Enter an email and password registered in this browser.</p>
+            <form onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:14px">
+              <div class="ff">
+                <label for="loginEm">Email Address</label>
+                <input type="email" id="loginEm" placeholder="gimbert@email.com" required/>
+              </div>
+              <div class="ff">
+                <label for="loginPw">Password</label>
+                <div class="pw-wrap">
+                  <input type="password" id="loginPw" placeholder="Your demo password" required/>
+                  <button type="button" class="pw-btn" onclick="togglePw('loginPw',this)">👁️</button>
+                </div>
+              </div>
+              <div class="demo-note">
+                Default demo profile: <code>gimbert@email.com</code> (click any saved account inside Profile Dashboard to switch without typing).
+              </div>
+              <button type="submit" class="btn btn-primary">Sign In →</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="setRegMode('register')">Need an account? Register here</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- VIEW 3: INTEGRATED PROFILE DASHBOARD -->
+        <div class="reg-view" id="regView-dashboard">
+          <div id="dashboardContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ SLIDE 5: OUTRO & COMPLETE SUMMARY ══════════ -->
+    <section class="section" id="act5">
+      <div class="section-inner">
+        <div class="outro-hero">
+          <div class="eyebrow">Outro &amp; Full Project Recap</div>
+          <h2 class="section-title" style="font-size:clamp(1.75rem,3.6vw,2.6rem)">That’s My Complete HTML5 Portfolio!</h2>
+          <p class="section-desc">
+            Isang kumpletong summary ng lahat ng hiniling mong pagbabago at ng buong laman ng website mo—built
+            from scratch using HTML5, CSS3, and JavaScript.
+          </p>
+          <div class="score-ring-box">
+            <strong>90</strong>
+            <span>/ 90 pts · <span id="outroVisitedTxt">1/6</span> pages visited</span>
+          </div>
+          <div class="outro-actions">
+            <button type="button" class="btn btn-primary" onclick="copyFullSummary()">📋 Copy Summary Text</button>
+            <button type="button" class="btn btn-blue" onclick="window.print()">🖨️ Print Summary</button>
+            <button type="button" class="btn btn-ghost" onclick="openDrawer()">👤 Open Dashboard</button>
+            <button type="button" class="btn btn-ghost" onclick="goTo(0)">↺ Back to Intro</button>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-bottom:12px">
+          <div class="eyebrow">Requested Upgrades Recap</div>
+          <h3 class="section-title" style="font-size:1.45rem">Buod ng Lahat ng Pinagawa Mo</h3>
+        </div>
+
+        <div class="summary-grid">
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>1. Red, Black &amp; Subtle Blue Theme</h4><span class="chip chip-ok">Done</span></div>
+            <p>Binago mula navy blue patungong obsidian black at crimson red palette na may banayad na deep blue ambient glow sa background, plus global Progress Tracker at Dashboard Drawer.</p>
+          </div>
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>2. Intro Landing Page</h4><span class="chip chip-ok">Done</span></div>
+            <p>Ginawang full hero landing page ang Intro na may CTAs, live Profile Snapshot card, metrics bar, at bento grid shortcuts papunta sa bawat activity.</p>
+          </div>
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>3. About Me — Historical Style</h4><span class="chip chip-ok">Done</span></div>
+            <p>Naka-archival parchment folio design na may drop cap, classic serif fonts, personal timeline chapters, archival record boxes, at crimson wax seal (GL).</p>
+          </div>
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>4. Openable Semantic HTML5 Page</h4><span class="chip chip-ok">Done</span></div>
+            <p>Ayos na ang navigation links; nabubuksan na ang Profile, About Me, Gallery, Register, Goals, at Contact sa loob mismo ng webpage, may Fullscreen Reader, Tag X-Ray Outline, at HTML Source Code viewer.</p>
+          </div>
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>5. Gallery Landing Page + Real &lt;img&gt;</h4><span class="chip chip-ok">Done</span></div>
+            <p>May featured hero banner, 6 category-filterable cards na gumagamit ng totoong &lt;img src alt&gt; markup, Lightbox zoom, Replace Photo uploader, at + Add Photo Card.</p>
+          </div>
+          <div class="sum-card">
+            <div class="sum-card-head"><h4>6. Registration, Welcoming &amp; Profile Dashboard</h4><span class="chip chip-ok">Done</span></div>
+            <p>Mas malaking working form na may Front Welcoming panel, auto-age &amp; Student ID generator, password strength meter, Sign In, localStorage directory, JSON export, at synced Profile Dashboard sa Topbar at loob mismo ng Registration.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="micro">Website Sitemap &amp; Full Contents</div>
+          <h3 style="font-family:var(--fd);font-size:1.35rem;margin-bottom:12px">Laman ng Buong Website Mo</h3>
+          <div class="sitemap-wrap">
+            <table class="sitemap-table">
+              <thead>
+                <tr>
+                  <th>Slide</th>
+                  <th>Section</th>
+                  <th>Points</th>
+                  <th>Main Contents &amp; Features</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="sitemapBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="micro">Technologies &amp; Standards Used</div>
+          <div class="tag-shelf" style="justify-content:flex-start;margin-top:6px">
+            <span class="chip chip-red">HTML5 Semantic Markup</span>
+            <span class="chip chip-blue">CSS3 Grid &amp; Flexbox</span>
+            <span class="chip chip-red">Vanilla JavaScript ES6+</span>
+            <span class="chip chip-ok">Responsive Mobile-First</span>
+            <span class="chip chip-blue">ARIA &amp; Alt Accessibility</span>
+            <span class="chip">localStorage Persistence</span>
+            <span class="chip">FileReader Image Upload</span>
+            <span class="chip">Lightbox &amp; Fullscreen Reader</span>
+            <span class="chip">JSON Profile Export</span>
+            <span class="chip">Print-Ready Summary</span>
+          </div>
+        </div>
+
+        <footer class="outro-footer">
+          <strong>Gimbert Ludovice</strong> · BS Information Technology — 1st Year (Mobile &amp; Website Development) · 2026<br/>
+          <span>Built with HTML5, CSS3 &amp; JavaScript · Red, Black &amp; Subtle Blue Edition</span>
+        </footer>
+      </div>
+    </section>
+
+  </div><!-- /track -->
+
+  <div class="arrow-nav arrow-left"><button type="button" class="arrow-btn" id="arrowLeft" onclick="goTo(current-1)" aria-label="Previous Slide" disabled>‹</button></div>
+  <div class="arrow-nav arrow-right"><button type="button" class="arrow-btn" id="arrowRight" onclick="goTo(current+1)" aria-label="Next Slide">›</button></div>
+
+  <div class="dots" id="dots" role="tablist" aria-label="Slide Dots">
+    <div class="dot active" onclick="goTo(0)" title="Intro"></div>
+    <div class="dot" onclick="goTo(1)" title="About Me"></div>
+    <div class="dot" onclick="goTo(2)" title="Semantic"></div>
+    <div class="dot" onclick="goTo(3)" title="Gallery"></div>
+    <div class="dot" onclick="goTo(4)" title="Register"></div>
+    <div class="dot" onclick="goTo(5)" title="Outro"></div>
+  </div>
+</div>
+
+<!-- ════════ GLOBAL PROFILE DASHBOARD DRAWER ════════ -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="dashDrawer" aria-label="Quick Profile Dashboard">
+  <div class="drawer-head">
+    <div>
+      <div class="micro" style="margin-bottom:2px">Index Dashboard</div>
+      <strong style="font-size:1rem">Student Profile Overview</strong>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕</button>
+  </div>
+  <div id="drawerBody"></div>
+</aside>
+
+<!-- ════════ FULLSCREEN SEMANTIC MODAL ════════ -->
+<div class="modal" id="semModal" onclick="if(event.target===this)closeModal('semModal')">
+  <div class="modal-box wide">
+    <button type="button" class="modal-close" onclick="closeModal('semModal')">✕</button>
+    <div class="micro">Standalone Webpage View</div>
+    <h3 style="margin-bottom:12px">Semantic HTML5 Page — Fullscreen Reader</h3>
+    <div id="semModalBody"></div>
+  </div>
+</div>
+
+<!-- ════════ GALLERY LIGHTBOX MODAL ════════ -->
+<div class="modal" id="lbModal" onclick="if(event.target===this)closeModal('lbModal')">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('lbModal')">✕</button>
+    <img id="lbImg" class="lb-img" alt="Lightbox preview"/>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+      <div>
+        <span class="chip chip-red" id="lbCat"></span>
+        <h3 id="lbTitle" style="font-family:var(--fd);font-size:1.5rem;margin:6px 0 4px"></h3>
+        <p id="lbDesc" style="font-size:0.86rem;color:var(--body);margin-bottom:8px;line-height:1.55"></p>
+        <span class="alt-tag" id="lbAlt"></span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="stepLightbox(-1)">‹ Prev</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="stepLightbox(1)">Next ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ADD PHOTO CARD MODAL ════════ -->
+<div class="modal" id="addPhotoModal" onclick="if(event.target===this)closeModal('addPhotoModal')">
+  <div class="modal-box" style="max-width:520px">
+    <button type="button" class="modal-close" onclick="closeModal('addPhotoModal')">✕</button>
+    <div class="micro">Gallery Manager</div>
+    <h3 style="font-family:var(--fd);font-size:1.45rem;margin-bottom:12px">Add New Gallery Photo</h3>
+    <form onsubmit="handleAddGalleryItem(event)" style="display:flex;flex-direction:column;gap:12px">
+      <div class="ff">
+        <label for="npTitle">Title <span class="req">*</span></label>
+        <input type="text" id="npTitle" placeholder="e.g. Cloud Computing Architecture" required/>
+      </div>
+      <div class="ff">
+        <label for="npCat">Category <span class="req">*</span></label>
+        <select id="npCat">
+          <option value="Web Dev">Web Dev</option>
+          <option value="AI / ML">AI / ML</option>
+          <option value="Mobile Dev">Mobile Dev</option>
+          <option value="UI / UX">UI / UX</option>
+          <option value="Database">Database</option>
+          <option value="Security">Security</option>
+        </select>
+      </div>
+      <div class="ff">
+        <label for="npAlt">Image Alt Text <span class="req">*</span></label>
+        <input type="text" id="npAlt" placeholder="Short description for accessibility" required/>
+      </div>
+      <div class="ff">
+        <label for="npDesc">Caption / Description <span class="req">*</span></label>
+        <textarea id="npDesc" rows="2" placeholder="Describe what this technology image shows..." required></textarea>
+      </div>
+      <div class="ff">
+        <label for="npFile">Upload Real Image File (.jpg / .png / .webp)</label>
+        <input type="file" id="npFile" accept="image/*"/>
+      </div>
+      <div class="ff">
+        <label for="npUrl">Or Paste Direct Image URL (Optional)</label>
+        <input type="url" id="npUrl" placeholder="https://example.com/photo.jpg"/>
+      </div>
+      <button type="submit" class="btn btn-primary">Add to Gallery</button>
+    </form>
+  </div>
+</div>
+
+<!-- Hidden File Input for Card Photo Replacement -->
+<input type="file" id="cardReplaceInput" accept="image/*" style="display:none"/>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   HELPERS & SAFE STORAGE
+═══════════════════════════════════════════ */
+const TOTAL = 6;
+const SLIDE_NAMES = ['Intro Landing Page','About Me (Historical)','Semantic HTML5 Page','Gallery Landing Page','Registration & Dashboard','Outro & Summary'];
+const SLIDE_POINTS = ['Start Here','20 pts','20 pts','30 pts','20 pts','Recap'];
+const SLIDE_DESC = [
+  'Hero banner, Profile Snapshot, metrics bar, bento navigation cards.',
+  'Archival parchment folio, drop cap, 4-era timeline, hobbies & wax seal.',
+  'Openable sub-pages, Fullscreen Reader, Tag X-Ray Outline & Source Viewer.',
+  'Featured hero, 6 real <img> cards, filter/search, Lightbox & photo upload.',
+  'Front welcoming panel, expanded validated form, Sign In & Profile Dashboard.',
+  'All requested upgrades recap, full sitemap table, copy & print summary.'
+];
+
+function escapeHtml(str){
+  return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function simpleHash(s){
+  let h = 2166136261;
+  for(let i=0;i<s.length;i++){h ^= s.charCodeAt(i); h = Math.imul(h,16777619);}
+  return 'h' + (h >>> 0).toString(16);
+}
+function getInitials(name){
+  const parts = String(name || 'GL').trim().split(/\s+/);
+  return ((parts[0]?.[0] || '') + (parts[parts.length-1]?.[0] || '')).toUpperCase() || 'GL';
+}
+function calcAge(dob){
+  if(!dob) return null;
+  const d = new Date(dob), now = new Date();
+  let age = now.getFullYear() - d.getFullYear();
+  const m = now.getMonth() - d.getMonth();
+  if(m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+  return age >= 0 && age < 120 ? age : null;
+}
+function safeGet(k, fallback){
+  try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch{ return fallback; }
+}
+function safeSet(k, val){
+  try{ localStorage.setItem(k, JSON.stringify(val)); }catch{}
+}
+function svgUri(svg){
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+}
+
+/* ═══════════════════════════════════════════
+   EMBEDDED REAL <IMG> TECHNICAL ARTWORKS
+   (Replace with ./images/*.jpg anytime via code or Upload button)
+═══════════════════════════════════════════ */
+const ART = {
+  webdev: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b080e"/><stop offset="0.55" stop-color="#170a10"/><stop offset="1" stop-color="#081326"/></linearGradient>
+      <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#bg)"/>
+    <circle cx="670" cy="100" r="170" fill="#1d4ed8" opacity="0.20"/>
+    <circle cx="140" cy="420" r="190" fill="#dc2626" opacity="0.22"/>
+    <rect x="95" y="68" width="610" height="320" rx="18" fill="#0d0f18" stroke="#ef4444" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="95" y="68" width="610" height="40" rx="18" fill="#161824"/>
+    <circle cx="126" cy="88" r="7" fill="#ef4444"/><circle cx="150" cy="88" r="7" fill="#f59e0b"/><circle cx="174" cy="88" r="7" fill="#22c55e"/>
+    <text x="220" y="94" font-family="monospace" font-size="14" fill="#94a3b8">index.html — HTML5 · CSS3 · JavaScript</text>
+    <rect x="130" y="138" width="140" height="14" rx="7" fill="#ef4444" opacity="0.85"/>
+    <rect x="284" y="138" width="210" height="14" rx="7" fill="#60a5fa" opacity="0.7"/>
+    <rect x="160" y="170" width="270" height="12" rx="6" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="160" y="198" width="340" height="12" rx="6" fill="#ef4444" opacity="0.5"/>
+    <rect x="190" y="226" width="290" height="12" rx="6" fill="#60a5fa" opacity="0.55"/>
+    <rect x="190" y="254" width="220" height="12" rx="6" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="160" y="282" width="190" height="12" rx="6" fill="#f87171" opacity="0.65"/>
+    <rect x="520" y="138" width="150" height="190" rx="12" fill="#131727" stroke="#60a5fa" stroke-opacity="0.4"/>
+    <rect x="538" y="160" width="114" height="58" rx="8" fill="url(#acc)" opacity="0.75"/>
+    <rect x="538" y="232" width="114" height="12" rx="6" fill="#e2e8f0" opacity="0.5"/>
+    <rect x="538" y="254" width="82" height="10" rx="5" fill="#94a3b8" opacity="0.45"/>
+    <rect x="538" y="280" width="96" height="28" rx="8" fill="#dc2626"/>
+    <path d="M55 398 h690 l-30 34 h-630 z" fill="#1f2330" stroke="#475569" stroke-opacity="0.5"/>
+    <text x="400" y="472" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="5" fill="#fca5a5">WEB DEVELOPMENT</text>
+  </svg>`),
+
+  ai: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070a14"/><stop offset="0.6" stop-color="#0f0912"/><stop offset="1" stop-color="#1b090c"/></linearGradient></defs>
+    <rect width="800" height="500" fill="url(#bg2)"/>
+    <circle cx="400" cy="235" r="195" fill="#2563eb" opacity="0.16"/>
+    <circle cx="400" cy="235" r="120" fill="#dc2626" opacity="0.18"/>
+    <g stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2">
+      <line x1="170" y1="130" x2="320" y2="180"/><line x1="170" y1="240" x2="320" y2="180"/><line x1="170" y1="350" x2="320" y2="300"/>
+      <line x1="170" y1="130" x2="320" y2="300"/><line x1="170" y1="240" x2="320" y2="300"/>
+      <line x1="320" y1="180" x2="480" y2="135"/><line x1="320" y1="180" x2="480" y2="240"/><line x1="320" y1="300" x2="480" y2="240"/><line x1="320" y1="300" x2="480" y2="345"/>
+      <line x1="480" y1="135" x2="630" y2="195"/><line x1="480" y1="240" x2="630" y2="195"/><line x1="480" y1="240" x2="630" y2="295"/><line x1="480" y1="345" x2="630" y2="295"/>
+    </g>
+    <g stroke="#ef4444" stroke-width="3">
+      <circle cx="170" cy="130" r="18" fill="#111827"/><circle cx="170" cy="240" r="18" fill="#111827"/><circle cx="170" cy="350" r="18" fill="#111827"/>
+      <circle cx="320" cy="180" r="24" fill="#1e1b2e"/><circle cx="320" cy="300" r="24" fill="#1e1b2e"/>
+      <circle cx="480" cy="135" r="22" fill="#111827"/><circle cx="480" cy="240" r="28" fill="#7f1d1d"/><circle cx="480" cy="345" r="22" fill="#111827"/>
+      <circle cx="630" cy="195" r="22" fill="#1e3a8a" stroke="#60a5fa"/><circle cx="630" cy="295" r="22" fill="#1e3a8a" stroke="#60a5fa"/>
+    </g>
+    <text x="480" y="247" text-anchor="middle" font-family="monospace" font-size="16" font-weight="700" fill="#fff">AI</text>
+    <text x="400" y="458" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#bfdbfe">ARTIFICIAL INTELLIGENCE</text>
+  </svg>`),
+
+  mobile: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19080c"/><stop offset="0.5" stop-color="#090b12"/><stop offset="1" stop-color="#09152b"/></linearGradient></defs>
+    <rect width="800" height="500" fill="url(#bg3)"/>
+    <circle cx="240" cy="200" r="180" fill="#dc2626" opacity="0.22"/><circle cx="570" cy="290" r="170" fill="#2563eb" opacity="0.22"/>
+    <rect x="200" y="70" width="190" height="350" rx="28" fill="#0d0e16" stroke="#ef4444" stroke-width="3" transform="rotate(-7 295 245)"/>
+    <rect x="218" y="102" width="154" height="270" rx="14" fill="#151828" transform="rotate(-7 295 245)"/>
+    <rect x="234" y="128" width="122" height="72" rx="10" fill="#dc2626" opacity="0.88" transform="rotate(-7 295 245)"/>
+    <rect x="234" y="216" width="122" height="14" rx="7" fill="#60a5fa" opacity="0.7" transform="rotate(-7 295 245)"/>
+    <rect x="234" y="242" width="90" height="12" rx="6" fill="#cbd5e1" opacity="0.45" transform="rotate(-7 295 245)"/>
+    <rect x="405" y="55" width="205" height="370" rx="30" fill="#0c0f1a" stroke="#60a5fa" stroke-width="3"/>
+    <rect x="468" y="69" width="78" height="12" rx="6" fill="#1e293b"/>
+    <rect x="424" y="96" width="167" height="106" rx="14" fill="#1e3a8a" opacity="0.9"/>
+    <circle cx="465" cy="149" r="24" fill="#ef4444"/><rect x="502" y="136" width="72" height="10" rx="5" fill="#fff" opacity="0.85"/><rect x="502" y="156" width="52" height="8" rx="4" fill="#bfdbfe" opacity="0.7"/>
+    <rect x="424" y="220" width="78" height="82" rx="12" fill="#1f1419" stroke="#ef4444" stroke-opacity="0.5"/>
+    <rect x="513" y="220" width="78" height="82" rx="12" fill="#121c33" stroke="#60a5fa" stroke-opacity="0.5"/>
+    <rect x="424" y="318" width="167" height="44" rx="12" fill="#dc2626"/>
+    <text x="507" y="346" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#fff">LAUNCH APP</text>
+    <text x="400" y="472" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#fca5a5">MOBILE DEVELOPMENT</text>
+  </svg>`),
+
+  uiux: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <rect width="800" height="500" fill="#090910"/>
+    <circle cx="190" cy="110" r="180" fill="#dc2626" opacity="0.18"/><circle cx="660" cy="390" r="190" fill="#1d4ed8" opacity="0.22"/>
+    <rect x="90" y="75" width="380" height="290" rx="16" fill="#11131f" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="120" y="108" width="320" height="46" rx="10" fill="#7f1d1d"/>
+    <rect x="120" y="172" width="150" height="162" rx="10" fill="#1c1f2f" stroke="#ef4444" stroke-opacity="0.4"/>
+    <rect x="290" y="172" width="150" height="74" rx="10" fill="#1e3a8a" opacity="0.7"/>
+    <rect x="290" y="260" width="150" height="74" rx="10" fill="#1e293b"/>
+    <rect x="500" y="95" width="210" height="260" rx="16" fill="#151018" stroke="#ef4444" stroke-opacity="0.45"/>
+    <circle cx="545" cy="145" r="24" fill="#dc2626"/><circle cx="605" cy="145" r="24" fill="#0a0a0f" stroke="#fff"/><circle cx="665" cy="145" r="24" fill="#2563eb"/>
+    <rect x="525" y="198" width="160" height="16" rx="8" fill="#f87171"/><rect x="525" y="228" width="128" height="12" rx="6" fill="#94a3b8"/>
+    <rect x="525" y="260" width="160" height="60" rx="10" fill="#0b1120" stroke="#60a5fa" stroke-opacity="0.4"/>
+    <text x="400" y="446" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#e2e8f0">UI / UX DESIGN SYSTEM</text>
+  </svg>`),
+
+  database: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <rect width="800" height="500" fill="#080a12"/>
+    <circle cx="400" cy="220" r="210" fill="#1d4ed8" opacity="0.18"/>
+    <circle cx="230" cy="360" r="150" fill="#dc2626" opacity="0.18"/>
+    <g transform="translate(275,92)">
+      <ellipse cx="125" cy="28" rx="125" ry="28" fill="#ef4444" fill-opacity="0.85"/>
+      <rect x="0" y="28" width="250" height="72" fill="#161826" stroke="#ef4444" stroke-opacity="0.5"/>
+      <ellipse cx="125" cy="100" rx="125" ry="28" fill="#1e2235" stroke="#ef4444" stroke-opacity="0.7"/>
+      <rect x="0" y="114" width="250" height="72" fill="#121728" stroke="#60a5fa" stroke-opacity="0.5"/>
+      <ellipse cx="125" cy="186" rx="125" ry="28" fill="#1e293b" stroke="#60a5fa" stroke-opacity="0.75"/>
+      <rect x="0" y="200" width="250" height="72" fill="#16111c" stroke="#ef4444" stroke-opacity="0.5"/>
+      <ellipse cx="125" cy="272" rx="125" ry="28" fill="#7f1d1d" stroke="#fca5a5"/>
+      <circle cx="42" cy="70" r="6" fill="#22c55e"/><circle cx="64" cy="70" r="6" fill="#60a5fa"/>
+      <circle cx="42" cy="156" r="6" fill="#22c55e"/><circle cx="64" cy="156" r="6" fill="#ef4444"/>
+      <circle cx="42" cy="242" r="6" fill="#22c55e"/><circle cx="64" cy="242" r="6" fill="#60a5fa"/>
+    </g>
+    <text x="400" y="454" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#bfdbfe">DATABASE &amp; STORAGE</text>
+  </svg>`),
+
+  security: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+    <rect width="800" height="500" fill="#07070c"/>
+    <circle cx="400" cy="225" r="200" fill="#dc2626" opacity="0.22"/>
+    <circle cx="400" cy="225" r="145" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-dasharray="10 10" stroke-width="2"/>
+    <path d="M400 72 L532 126 V232 C532 318 470 374 400 402 C330 374 268 318 268 232 V126 Z" fill="#130e18" stroke="#ef4444" stroke-width="4"/>
+    <path d="M400 106 L500 148 V228 C500 294 453 338 400 362 C347 338 300 294 300 228 V148 Z" fill="#1e3a8a" opacity="0.45"/>
+    <rect x="364" y="218" width="72" height="58" rx="10" fill="#ef4444"/>
+    <path d="M378 218 V196 A22 22 0 0 1 422 196 V218" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="400" cy="245" r="7" fill="#07070c"/>
+    <text x="400" y="458" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="20" letter-spacing="4" fill="#fca5a5">CYBERSECURITY SHIELD</text>
+  </svg>`),
+
+  welcome: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+    <defs><linearGradient id="wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b080d"/><stop offset="0.55" stop-color="#0a0c16"/><stop offset="1" stop-color="#0d1d42"/></linearGradient></defs>
+    <rect width="800" height="400" fill="url(#wb)"/>
+    <circle cx="150" cy="80" r="140" fill="#dc2626" opacity="0.28"/><circle cx="660" cy="310" r="170" fill="#2563eb" opacity="0.26"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5">
+      <circle cx="400" cy="200" r="85"/><circle cx="400" cy="200" r="140"/><circle cx="400" cy="200" r="195"/>
+    </g>
+    <rect x="275" y="128" width="250" height="144" rx="22" fill="#0c0e18" stroke="#ef4444" stroke-opacity="0.7" stroke-width="2.5"/>
+    <text x="400" y="192" text-anchor="middle" font-family="serif" font-weight="900" font-size="40" fill="#fff">WELCOME</text>
+    <text x="400" y="232" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="4" fill="#60a5fa">BSIT STUDENT PORTAL</text>
+  </svg>`)
+};
+
+const DEFAULT_GALLERY = [
+  { id:'g1', title:'Web Development', cat:'Web Dev', alt:'Code editor showing HTML5, CSS3, and JavaScript layout on dark laptop screen', desc:'Writing HTML, CSS, and JavaScript to build responsive and interactive web applications for everyday users.', img:ART.webdev },
+  { id:'g2', title:'Artificial Intelligence', cat:'AI / ML', alt:'Neural network nodes interconnected with red and blue data pathways', desc:'Neural networks and machine learning algorithms powering intelligent systems and automation of the future.', img:ART.ai },
+  { id:'g3', title:'Mobile Development', cat:'Mobile Dev', alt:'Two modern smartphones displaying a crimson and blue mobile application interface', desc:'Designing and building Android and iOS mobile experiences tailored for speed, touch, and accessibility.', img:ART.mobile },
+  { id:'g4', title:'UI / UX Design System', cat:'UI / UX', alt:'Wireframe workspace illustrating dark theme cards and color swatch palette', desc:'Structuring typography, spacing, contrast, and interactive states so every page feels clean and intuitive.', img:ART.uiux },
+  { id:'g5', title:'Database & Storage', cat:'Database', alt:'Stacked server database cylinders with live status lights in blue and red', desc:'Organizing student records, application data, and client-side storage reliably for modern web systems.', img:ART.database },
+  { id:'g6', title:'Cybersecurity Fundamentals', cat:'Security', alt:'Protected cybersecurity shield featuring a padlock icon against radar rings', desc:'Applying input validation, XSS escaping, and safe authentication practices to protect users online.', img:ART.security }
+];
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let current = 0;
+let visited = new Set([0]);
+let activeGalFilter = 'All';
+let lightboxIdx = 0;
+let pendingRegPhoto = '';
+let replaceTargetId = null;
+
+let galleryItems = safeGet('gl_gallery_v2', null);
+if(!Array.isArray(galleryItems) || galleryItems.length === 0){
+  galleryItems = DEFAULT_GALLERY.map(x => ({...x}));
+}
+
+let users = safeGet('gl_users_v2', null);
+if(!Array.isArray(users) || users.length === 0){
+  users = [{
+    id:'u-default',
+    fullName:'Gimbert Ludovice',
+    studentId:'BSIT-2026-001',
+    email:'gimbert@email.com',
+    phone:'09XX-XXX-XXXX',
+    dob:'2007-05-14',
+    gender:'Male',
+    course:'BSIT — Mobile & Web Development',
+    year:'1st Year',
+    interests:['HTML5/CSS3','JavaScript','Java','Chess'],
+    bio:'First-year BSIT student focused on mobile and website development, chess strategy, and logic puzzles.',
+    photo:'',
+    pwHash: simpleHash('gimbert2026'),
+    joined:'2026-01-15'
+  }];
+  safeSet('gl_users_v2', users);
+}
+let activeUserId = safeGet('gl_active_user_v2', users[0].id);
+function getActiveUser(){
+  return users.find(u => u.id === activeUserId) || users[0];
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION & PROGRESS
+═══════════════════════════════════════════ */
+const track = document.getElementById('track');
+const tabBar = document.getElementById('navTabs');
+const tabInk = document.getElementById('tabInk');
+const tabs = document.querySelectorAll('.tab');
+const dots = document.querySelectorAll('.dot');
+const sections = document.querySelectorAll('.section');
+const arrowL = document.getElementById('arrowLeft');
+const arrowR = document.getElementById('arrowRight');
+
+function moveInk(idx){
+  const btn = tabs[idx];
+  if(!btn) return;
+  const bar = tabBar.getBoundingClientRect();
+  const br = btn.getBoundingClientRect();
+  tabInk.style.left = (br.left - bar.left) + 'px';
+  tabInk.style.width = br.width + 'px';
+}
+
+function goTo(idx){
+  if(idx < 0 || idx >= TOTAL) return;
+  current = idx;
+  visited.add(idx);
+
+  track.style.transform = `translateX(-${idx * (100 / TOTAL)}%)`;
+  tabs.forEach((t,i) => {
+    t.classList.toggle('active', i === idx);
+    t.classList.toggle('visited', visited.has(i));
+  });
+  dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+  arrowL.disabled = idx === 0;
+  arrowR.disabled = idx === TOTAL - 1;
+  sections[idx].scrollTop = 0;
+
+  moveInk(idx);
+  syncProgressUI();
+  renderSitemap();
+  if(idx === 4 && document.getElementById('regView-dashboard').classList.contains('active')) renderDashboard();
+}
+
+function syncProgressUI(){
+  const count = visited.size;
+  const pct = Math.round((count / TOTAL) * 100);
+  document.getElementById('topProgress').textContent = `Visited: ${count}/${TOTAL}`;
+  document.getElementById('heroProgPct').textContent = `${pct}%`;
+  document.getElementById('heroProgFill').style.width = `${pct}%`;
+  document.getElementById('heroVisitedNum').textContent = `${count}/${TOTAL}`;
+  document.getElementById('outroVisitedTxt').textContent = `${count}/${TOTAL}`;
+  document.getElementById('heroRegCount').textContent = users.length;
+  document.getElementById('wpTotalReg').textContent = users.length;
+}
+
+function syncActiveProfileUI(){
+  const u = getActiveUser();
+  const init = getInitials(u.fullName);
+  const avatarHtml = u.photo ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.fullName)}"/>` : escapeHtml(init);
+  document.getElementById('topAvatar').innerHTML = avatarHtml;
+  document.getElementById('topName').textContent = u.fullName;
+  document.getElementById('topSub').textContent = `${u.year.toUpperCase()} · ${u.studentId}`;
+  document.getElementById('heroAvatar').innerHTML = avatarHtml;
+  document.getElementById('heroName').textContent = u.fullName;
+  document.getElementById('heroRole').textContent = `${u.course} · ${u.year}`;
+  renderDrawer();
+}
+
+/* Keyboard & Touch Swipe (safely guarded during typing) */
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement?.tagName || '').toLowerCase();
+  if(['input','textarea','select'].includes(tag)) return;
+  if(document.getElementById('lbModal').classList.contains('open')){
+    if(e.key === 'ArrowRight') stepLightbox(1);
+    if(e.key === 'ArrowLeft') stepLightbox(-1);
+    if(e.key === 'Escape') closeModal('lbModal');
+    return;
+  }
+  if(e.key === 'Escape'){
+    closeModal('semModal'); closeModal('addPhotoModal'); closeDrawer(); return;
+  }
+  if(e.key === 'ArrowRight') goTo(current + 1);
+  if(e.key === 'ArrowLeft') goTo(current - 1);
+});
+
+let tx = 0, ty = 0, swipeBlocked = false;
+track.addEventListener('touchstart', e => {
+  tx = e.touches[0].clientX;
+  ty = e.touches[0].clientY;
+  swipeBlocked = !!e.target.closest('#act4, input, textarea, select, .sem-code-box, .sitemap-wrap');
+}, {passive:true});
+track.addEventListener('touchend', e => {
+  if(swipeBlocked) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 60){
+    goTo(dx < 0 ? current + 1 : current - 1);
+  }
+}, {passive:true});
+
+/* ═══════════════════════════════════════════
+   SLIDE 2: INTERACTIVE SEMANTIC HTML5 PAGE
+═══════════════════════════════════════════ */
+const SEM_SOURCE = `<header>
+  <h1>Gimbert Ludovice</h1>
+  <p>BS Information Technology — 1st Year Level</p>
+</header>
+
+<nav aria-label="Main Navigation">
+  <a href="#profile">Profile</a>
+  <a href="#about">About Me</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#register">Register</a>
+  <a href="#goals">Goals</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="profile">
+    <h2>Profile</h2>
+    <p>First-year BSIT student focused on mobile and web development.</p>
+  </section>
+
+  <article id="goals">
+    <h2>Goals</h2>
+    <p>Becoming a full-stack developer using HTML5, CSS3, JavaScript, React & Vue.</p>
+  </article>
+
+  <aside aria-label="Quick Info">
+    <h3>Semantic Checklist</h3>
+    <ul><li>HTML5 Landmarks</li><li>ARIA Labels</li></ul>
+  </aside>
+</main>
+
+<!-- Centered with CSS text-align:center instead of deprecated <center> -->
+<footer>
+  <p>Bachelor of Science in Information Technology — 1st Year Level · <time datetime="2026">2026</time></p>
+</footer>`;
+
+const TAG_DEFS = {
+  'header':'Holds introductory content such as the page title, identity logo, or hero heading for the document or section.',
+  'nav':'Defines a major navigation block with links to internal sections or other pages. Enhanced with aria-label for screen readers.',
+  'main':'Wraps the primary, unique content of the page—only one visible <main> element should exist per document.',
+  'section':'Groups related thematic content together, typically introduced by its own heading.',
+  'article':'Represents self-contained, reusable content such as a biography post, goal statement, or showcase card.',
+  'aside':'Contains tangential or supporting info like checklists, sidebars, or quick reference notes.',
+  'figure':'Pairs media like an <img> with a descriptive <figcaption> for clean semantic context.',
+  'footer':'Displays closing metadata such as copyright, course level, contact info, and timestamps.',
+  'aria-label':'Provides an accessible text label for assistive technologies when visual labels aren’t enough.',
+  'time':'Encodes human-readable dates in machine-readable format using the datetime attribute.',
+  'center':'Legacy HTML4 tag removed from HTML5. Replaced in this upgrade with CSS text-align: center inside <footer>.'
+};
+
+let activeSemPage = 'profile';
+function renderSemPageHtml(page){
+  if(page === 'profile'){
+    return `<div class="sem-view-grid">
+      <section class="sem-card" data-sem="section">
+        <span class="sem-tag-badge">&lt;section&gt;</span>
+        <h3>Student Profile</h3>
+        <p>I am a first-year BSIT student focused on mobile and web development. Passionate about building clean, accessible, and functional websites using modern web technologies.</p>
+      </section>
+      <article class="sem-card" data-sem="article">
+        <span class="sem-tag-badge">&lt;article&gt;</span>
+        <h3>Core Goal</h3>
+        <p>My goal is to become a full-stack developer. Currently learning HTML5, CSS3, and JavaScript — planning to explore React and Vue in my later college years.</p>
+      </article>
+      <section class="sem-card span2" data-sem="section">
+        <span class="sem-tag-badge">&lt;section&gt;</span>
+        <h3>Interactive Sub-Pages Are Live</h3>
+        <p>Every navigation link above now opens real semantic content right here—no more dead links or wrong slide jumps. Use <strong>X-Ray Semantic Tags</strong> or <strong>Open Full Webpage</strong> above.</p>
+      </section>
+    </div>`;
+  }
+  if(page === 'about'){
+    return `<article class="sem-card" data-sem="article">
+      <span class="sem-tag-badge">&lt;article&gt;</span>
+      <h3>About Gimbert Ludovice</h3>
+      <p style="margin-bottom:10px">Current first-year BS Information Technology scholar specializing in Mobile &amp; Website Development. Hobbies include chess, Java, HTML5 &amp; CSS3 coding, and logic puzzles.</p>
+      <p style="margin-bottom:12px">Want to read the full parchment biography and personal timeline?</p>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('semModal');goTo(1)">Open Historical About Me →</button>
+    </article>`;
+  }
+  if(page === 'gallery'){
+    const thumbs = galleryItems.slice(0,3).map(g =>
+      `<img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.alt)}" title="${escapeHtml(g.title)}"/>`
+    ).join('');
+    return `<section class="sem-card" data-sem="section">
+      <span class="sem-tag-badge">&lt;figure&gt; preview</span>
+      <h3>Technology Gallery Preview</h3>
+      <p>Showing the first 3 real &lt;img&gt; showcase cards with accessible alt text:</p>
+      <div class="sem-mini-gal">${thumbs}</div>
+      <button type="button" class="btn btn-primary btn-sm" style="margin-top:12px" onclick="closeModal('semModal');goTo(3)">Open Full Gallery Landing Page →</button>
+    </section>`;
+  }
+  if(page === 'register'){
+    return `<section class="sem-card" data-sem="section">
+      <span class="sem-tag-badge">&lt;section&gt;</span>
+      <h3>Student Registration Portal</h3>
+      <p style="margin-bottom:10px">Active profile synced: <strong>${escapeHtml(getActiveUser().fullName)}</strong> (${escapeHtml(getActiveUser().studentId)}).</p>
+      <p style="margin-bottom:12px">Open the full expanded Registration form with Front Welcoming banner and Profile Dashboard.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('semModal');goTo(4);setRegMode('register')">Open Registration Form</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="closeModal('semModal');goTo(4);setRegMode('dashboard')">Open Dashboard</button>
+      </div>
+    </section>`;
+  }
+  if(page === 'goals'){
+    return `<article class="sem-card" data-sem="article">
+      <span class="sem-tag-badge">&lt;article&gt;</span>
+      <h3>Full-Stack Developer Roadmap</h3>
+      <p style="margin-bottom:8px">• Master semantic HTML5, modern CSS3 Grid/Flexbox, and accessibility (In Progress — 2026)</p>
+      <p style="margin-bottom:8px">• Deepen JavaScript ES6+, DOM manipulation, APIs, and localStorage state</p>
+      <p style="margin-bottom:8px">• Explore React, Vue, backend APIs, and SQL/NoSQL databases</p>
+      <p>• Build and deploy complete mobile &amp; web applications</p>
+    </article>`;
+  }
+  return `<section class="sem-card" data-sem="section">
+    <span class="sem-tag-badge">&lt;section&gt;</span>
+    <h3>Quick Contact Message</h3>
+    <form class="sem-contact-form" onsubmit="event.preventDefault();showToast('📩 Message sent inside Semantic page demo!');this.reset()">
+      <input type="text" placeholder="Your name" required/>
+      <input type="email" placeholder="Your email" required/>
+      <textarea rows="3" placeholder="Write a message for Gimbert..." required></textarea>
+      <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content">Send Message</button>
+    </form>
+  </section>`;
+}
+
+function openSemPage(page, el){
+  activeSemPage = page;
+  document.getElementById('semMainContent').innerHTML = renderSemPageHtml(page);
+  document.getElementById('semUrlBar').textContent = `https://gimbertludovice-sketch.github.io/gimbert-it-portfolio/semantic.html#${page}`;
+  document.getElementById('semViewLabel').textContent = page.charAt(0).toUpperCase() + page.slice(1);
+  document.querySelectorAll('#semDoc .sem-nav a').forEach(a => a.classList.toggle('active', a.dataset.spage === page));
+  if(el) el.classList.add('active');
+}
+
+function toggleXray(){
+  const on = document.getElementById('semDoc').classList.toggle('xray-on');
+  document.getElementById('xrayBtn').textContent = on ? '🔍 X-Ray Semantic Tags: ON' : '🔍 X-Ray Semantic Tags: OFF';
+}
+function toggleSemSource(){
+  document.getElementById('semCodeBox').classList.toggle('open');
+}
+function copySemCode(){
+  navigator.clipboard?.writeText(SEM_SOURCE).then(() => showToast('📋 Semantic HTML5 source copied!')).catch(() => showToast('Unable to copy automatically.'));
+}
+function explainTag(tag, btn){
+  document.querySelectorAll('#tagShelf .tag-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tagInfo').innerHTML = `<strong>&lt;${escapeHtml(tag)}&gt;</strong> — ${escapeHtml(TAG_DEFS[tag] || '')}`;
+}
+function openSemFullscreen(){
+  const clone = document.getElementById('semDoc').cloneNode(true);
+  clone.id = 'semDocModal';
+  clone.querySelectorAll('.sem-nav a').forEach(a => {
+    const pg = a.dataset.spage;
+    a.onclick = () => {
+      openSemPage(pg);
+      clone.querySelector('#semMainContent')?.replaceChildren();
+      const target = clone.querySelector('[data-sem="main"] > div');
+      if(target) target.innerHTML = renderSemPageHtml(pg);
+      clone.querySelectorAll('.sem-nav a').forEach(x => x.classList.toggle('active', x.dataset.spage === pg));
+    };
+  });
+  document.getElementById('semModalBody').innerHTML = '';
+  document.getElementById('semModalBody').appendChild(clone);
+  document.getElementById('semModal').classList.add('open');
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 3: GALLERY LANDING PAGE
+═══════════════════════════════════════════ */
+function getFilteredGallery(){
+  const q = (document.getElementById('galSearch')?.value || '').trim().toLowerCase();
+  return galleryItems.filter(item => {
+    const catOk = activeGalFilter === 'All' || item.cat === activeGalFilter;
+    const txtOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.alt.toLowerCase().includes(q);
+    return catOk && txtOk;
+  });
+}
+
+function renderGallery(){
+  document.getElementById('galHeroImg').src = galleryItems[0]?.img || ART.webdev;
+  const list = getFilteredGallery();
+  document.getElementById('galCountChip').textContent = `${list.length} Image${list.length === 1 ? '' : 's'}`;
+  const grid = document.getElementById('galGrid');
+  if(list.length === 0){
+    grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center"><p style="color:var(--sub)">No gallery images matched your search.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const idx = galleryItems.findIndex(g => g.id === item.id);
+    return `<figure class="gal-card">
+      <div class="gal-media">
+        <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.alt)}" loading="lazy"/>
+        <span class="gal-cat-badge">${escapeHtml(item.cat)}</span>
+        <div class="gal-overlay">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox(${idx})">Zoom</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="triggerReplacePhoto('${escapeHtml(item.id)}')">Replace Photo</button>
+        </div>
+      </div>
+      <figcaption class="gal-body">
+        <strong>${escapeHtml(item.title)}</strong>
+        <p>${escapeHtml(item.desc)}</p>
+        <span class="alt-tag">alt: "${escapeHtml(item.alt.length > 42 ? item.alt.slice(0,42)+'…' : item.alt)}"</span>
+      </figcaption>
+    </figure>`;
+  }).join('');
+}
+
+function filterGallery(cat, btn){
+  activeGalFilter = cat;
+  document.querySelectorAll('#galFilters .fpill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery();
+}
+
+function openLightbox(idx){
+  if(!galleryItems.length) return;
+  lightboxIdx = (idx + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[lightboxIdx];
+  document.getElementById('lbImg').src = item.img;
+  document.getElementById('lbImg').alt = item.alt;
+  document.getElementById('lbCat').textContent = item.cat;
+  document.getElementById('lbTitle').textContent = item.title;
+  document.getElementById('lbDesc').textContent = item.desc;
+  document.getElementById('lbAlt').textContent = `alt: "${item.alt}"`;
+  document.getElementById('lbModal').classList.add('open');
+}
+function stepLightbox(dir){ openLightbox(lightboxIdx + dir); }
+
+function triggerReplacePhoto(id){
+  replaceTargetId = id;
+  document.getElementById('cardReplaceInput').click();
+}
+document.getElementById('cardReplaceInput').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if(!file || !replaceTargetId) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const item = galleryItems.find(g => g.id === replaceTargetId);
+    if(item){
+      item.img = reader.result;
+      safeSet('gl_gallery_v2', galleryItems);
+      renderGallery();
+      if(activeSemPage === 'gallery') openSemPage('gallery');
+      showToast(`📸 Replaced photo for "${item.title}"!`);
+    }
+    e.target.value = '';
+  };
+  reader.readAsDataURL(file);
+});
+
+function openAddPhotoModal(){ document.getElementById('addPhotoModal').classList.add('open'); }
+function handleAddGalleryItem(e){
+  e.preventDefault();
+  const title = document.getElementById('npTitle').value.trim();
+  const cat = document.getElementById('npCat').value;
+  const alt = document.getElementById('npAlt').value.trim();
+  const desc = document.getElementById('npDesc').value.trim();
+  const url = document.getElementById('npUrl').value.trim();
+  const file = document.getElementById('npFile').files?.[0];
+
+  const finish = (imgSrc) => {
+    galleryItems.unshift({ id:'g' + Date.now(), title, cat, alt, desc, img:imgSrc });
+    safeSet('gl_gallery_v2', galleryItems);
+    renderGallery();
+    closeModal('addPhotoModal');
+    e.target.reset();
+    showToast(`✅ Added "${title}" to the gallery!`);
+  };
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = () => finish(reader.result);
+    reader.readAsDataURL(file);
+  } else if(url){
+    finish(url);
+  } else {
+    finish(ART.webdev);
+  }
+}
+function resetGalleryImages(){
+  galleryItems = DEFAULT_GALLERY.map(x => ({...x}));
+  safeSet('gl_gallery_v2', galleryItems);
+  renderGallery();
+  showToast('↺ Gallery restored to default visuals.');
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 4: REGISTRATION, WELCOMING & DASHBOARD
+═══════════════════════════════════════════ */
+function setRegMode(mode){
+  ['register','login','dashboard'].forEach(m => {
+    document.getElementById('rmBtn-' + m).classList.toggle('active', m === mode);
+    document.getElementById('regView-' + m).classList.toggle('active', m === mode);
+  });
+  if(mode === 'dashboard') renderDashboard();
+}
+
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  const show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.textContent = show ? '🙈' : '👁️';
+}
+
+function genStudentId(){
+  const n = String(users.length + 1).padStart(3,'0');
+  document.getElementById('sid').value = `BSIT-2026-${n}`;
+}
+function updateLiveAge(){
+  const age = calcAge(document.getElementById('db').value);
+  document.getElementById('ageLive').textContent = age !== null ? `Age: ${age}` : '';
+}
+function checkPwStrength(){
+  const v = document.getElementById('pw').value;
+  let score = 0;
+  if(v.length >= 8) score++;
+  if(/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+  if(/\d/.test(v)) score++;
+  if(/[^A-Za-z0-9]/.test(v)) score++;
+  const pct = [0,25,50,75,100][score];
+  const labels = ['—','Weak','Fair','Strong','Very Strong'];
+  const colors = ['#64748b','#ef4444','#f59e0b','#60a5fa','#22c55e'];
+  document.getElementById('pwFill').style.width = pct + '%';
+  document.getElementById('pwFill').style.background = colors[score];
+  document.getElementById('pwLabel').textContent = 'Strength: ' + labels[score];
+}
+function handleRegPhotoUpload(e){
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    pendingRegPhoto = r.result;
+    document.getElementById('regPhotoPreview').innerHTML = `<img src="${escapeHtml(pendingRegPhoto)}" alt="Preview"/>`;
+  };
+  r.readAsDataURL(file);
+}
+function clearRegPhoto(){
+  pendingRegPhoto = '';
+  document.getElementById('regPhotoFile').value = '';
+  document.getElementById('regPhotoPreview').textContent = getInitials(document.getElementById('fn').value || 'GL');
+}
+function autofillDemo(){
+  document.getElementById('fn').value = 'Juan Dela Cruz';
+  document.getElementById('sid').value = `BSIT-2026-${String(users.length+1).padStart(3,'0')}`;
+  document.getElementById('em').value = `juan${users.length+1}@bsit.edu.ph`;
+  document.getElementById('ph').value = '0917-555-0192';
+  document.getElementById('db').value = '2007-08-21';
+  document.getElementById('bio').value = 'Passionate first-year student exploring HTML5, CSS3, JavaScript, and web app deployment.';
+  document.getElementById('pw').value = 'Student@2026';
+  document.getElementById('pw2').value = 'Student@2026';
+  document.getElementById('terms').checked = true;
+  updateLiveAge(); checkPwStrength();
+  showToast('✨ Demo student details filled!');
+}
+
+function handleRegister(e){
+  e.preventDefault();
+  ['fn','sid','em','db','pw','pw2','terms'].forEach(id => {
+    const errEl = document.getElementById('err-' + id);
+    if(errEl) errEl.textContent = '';
+    const inp = document.getElementById(id);
+    if(inp) inp.classList.remove('invalid');
+  });
+
+  const fn = document.getElementById('fn').value.trim();
+  const sid = document.getElementById('sid').value.trim();
+  const em = document.getElementById('em').value.trim().toLowerCase();
+  const ph = document.getElementById('ph').value.trim();
+  const db = document.getElementById('db').value;
+  const gn = document.getElementById('gn').value;
+  const course = document.getElementById('course').value;
+  const yr = document.getElementById('yr').value;
+  const bio = document.getElementById('bio').value.trim();
+  const pw = document.getElementById('pw').value;
+  const pw2 = document.getElementById('pw2').value;
+  const terms = document.getElementById('terms').checked;
+  const interests = [...document.querySelectorAll('#regInterests .ichip.selected')].map(c => c.textContent);
+
+  let ok = true;
+  const setErr = (id, msg) => {
+    document.getElementById('err-' + id).textContent = msg;
+    document.getElementById(id)?.classList.add('invalid');
+    ok = false;
+  };
+  if(fn.length < 2) setErr('fn','Enter your full name.');
+  if(!sid) setErr('sid','Student ID is required.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) setErr('em','Enter a valid email address.');
+  if(users.some(u => u.email.toLowerCase() === em)) setErr('em','Email already registered—try Sign In.');
+  if(!db) setErr('db','Select your date of birth.');
+  if(pw.length < 8) setErr('pw','Password must be at least 8 characters.');
+  if(pw2 !== pw) setErr('pw2','Passwords do not match.');
+  if(!terms) setErr('terms','Please confirm the localStorage demo notice.');
+  if(!ok){
+    document.querySelector('#regView-register .card').animate([{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:260});
+    showToast('⚠️ Please check the highlighted fields.');
+    return;
+  }
+
+  const newUser = {
+    id:'u' + Date.now(), fullName:fn, studentId:sid, email:em, phone:ph || '—',
+    dob:db, gender:gn, course, year:yr, interests,
+    bio: bio || 'BSIT student building responsive and accessible HTML5 web applications.',
+    photo: pendingRegPhoto, pwHash: simpleHash(pw), joined: new Date().toISOString().slice(0,10)
+  };
+  users.push(newUser);
+  activeUserId = newUser.id;
+  safeSet('gl_users_v2', users);
+  safeSet('gl_active_user_v2', activeUserId);
+
+  e.target.reset(); clearRegPhoto(); checkPwStrength(); document.getElementById('ageLive').textContent = '';
+  syncProgressUI(); syncActiveProfileUI();
+  setRegMode('dashboard');
+  showToast(`🎉 Welcome, ${fn}! Profile Dashboard is now live.`);
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const em = document.getElementById('loginEm').value.trim().toLowerCase();
+  const pw = document.getElementById('loginPw').value;
+  const found = users.find(u => u.email.toLowerCase() === em && u.pwHash === simpleHash(pw));
+  if(!found){
+    showToast('⚠️ Invalid email or password for this browser.');
+    return;
+  }
+  activeUserId = found.id;
+  safeSet('gl_active_user_v2', activeUserId);
+  e.target.reset();
+  syncActiveProfileUI();
+  setRegMode('dashboard');
+  showToast(`✅ Signed in as ${found.fullName}!`);
+}
+
+function switchUser(id){
+  activeUserId = id;
+  safeSet('gl_active_user_v2', id);
+  syncActiveProfileUI();
+  renderDashboard();
+  showToast(`Switched profile to ${getActiveUser().fullName}.`);
+}
+function deleteUser(id){
+  if(users.length <= 1){ showToast('At least one profile must remain.'); return; }
+  users = users.filter(u => u.id !== id);
+  if(activeUserId === id) activeUserId = users[0].id;
+  safeSet('gl_users_v2', users);
+  safeSet('gl_active_user_v2', activeUserId);
+  syncProgressUI(); syncActiveProfileUI(); renderDashboard();
+  showToast('🗑️ Account removed.');
+}
+function exportActiveUserJson(){
+  const u = {...getActiveUser()};
+  delete u.pwHash;
+  const blob = new Blob([JSON.stringify(u,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${u.studentId.toLowerCase().replace(/[^a-z0-9-]/g,'')}-profile.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('📥 Exported profile JSON!');
+}
+function updateProfileQuickBio(){
+  const next = prompt('Update your profile bio:', getActiveUser().bio);
+  if(next === null) return;
+  getActiveUser().bio = next.trim() || getActiveUser().bio;
+  safeSet('gl_users_v2', users);
+  renderDashboard(); syncActiveProfileUI();
+  showToast('✏️ Profile bio updated!');
+}
+
+function renderDashboard(){
+  const u = getActiveUser();
+  const age = calcAge(u.dob);
+  const avatarHtml = u.photo ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.fullName)}"/>` : escapeHtml(getInitials(u.fullName));
+  const pct = Math.round((visited.size / TOTAL) * 100);
+
+  const dirRows = users.map(acc => `<tr>
+    <td><strong>${escapeHtml(acc.fullName)}</strong><br/><span style="color:var(--sub);font-size:0.7rem">${escapeHtml(acc.email)}</span></td>
+    <td style="font-family:var(--fm);font-size:0.7rem">${escapeHtml(acc.studentId)}</td>
+    <td>
+      ${acc.id === u.id
+        ? '<span class="chip chip-ok">Active</span>'
+        : `<button type="button" class="btn btn-blue btn-sm" onclick="switchUser('${escapeHtml(acc.id)}')">Switch</button>`}
+      ${users.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="deleteUser('${escapeHtml(acc.id)}')" title="Delete">✕</button>` : ''}
+    </td>
+  </tr>`).join('');
+
+  const checklist = SLIDE_NAMES.map((name,i) => `
+    <div class="prog-row">
+      <span>${visited.has(i) ? '✅' : '⬜'} ${escapeHtml(name)}</span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="goTo(${i})">Open</button>
+    </div>`).join('');
+
+  document.getElementById('dashboardContainer').innerHTML = `
+    <div class="dash-hero">
+      <div class="dash-user">
+        <div class="dash-avatar">${avatarHtml}</div>
+        <div>
+          <span class="chip chip-ok" style="margin-bottom:6px">Active Student Profile</span>
+          <h3 style="font-family:var(--fd);font-size:1.65rem;line-height:1.15">Welcome back, ${escapeHtml(u.fullName)}!</h3>
+          <p style="font-family:var(--fm);font-size:0.7rem;color:var(--blue-soft);margin-top:4px">${escapeHtml(u.studentId)} · ${escapeHtml(u.course)} · ${escapeHtml(u.year)}</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="updateProfileQuickBio()">✏️ Edit Bio</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="exportActiveUserJson()">📥 Export JSON</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="setRegMode('register')">＋ New Account</button>
+      </div>
+    </div>
+
+    <div class="dash-kpis">
+      <div class="kpi"><strong>${pct}%</strong><span>Portfolio Viewed</span></div>
+      <div class="kpi"><strong>90/90</strong><span>Activity Score</span></div>
+      <div class="kpi"><strong>${u.interests?.length || 0}</strong><span>Skills &amp; Interests</span></div>
+      <div class="kpi"><strong>${users.length}</strong><span>Saved Accounts</span></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <div class="micro">Student Details</div>
+        <p style="font-size:0.86rem;color:var(--body);line-height:1.65;margin-bottom:14px">${escapeHtml(u.bio)}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:0.8rem;margin-bottom:14px">
+          <div><span style="color:var(--sub);display:block;font-size:0.68rem">Email</span>${escapeHtml(u.email)}</div>
+          <div><span style="color:var(--sub);display:block;font-size:0.68rem">Phone</span>${escapeHtml(u.phone)}</div>
+          <div><span style="color:var(--sub);display:block;font-size:0.68rem">Date of Birth</span>${escapeHtml(u.dob)}${age!==null?` (${age} yrs)`:''}</div>
+          <div><span style="color:var(--sub);display:block;font-size:0.68rem">Member Since</span>${escapeHtml(u.joined)}</div>
+        </div>
+        <div class="micro">Skills &amp; Interests</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
+          ${(u.interests?.length ? u.interests : ['HTML5']).map(t => `<span class="chip chip-red">${escapeHtml(t)}</span>`).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="micro">Portfolio Progress Checklist</div>
+        <div class="progress-list">${checklist}</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;overflow-x:auto">
+      <div class="micro">Registered Accounts Directory (localStorage)</div>
+      <table class="dir-table">
+        <thead><tr><th>Student</th><th>Student ID</th><th>Actions</th></tr></thead>
+        <tbody>${dirRows}</tbody>
+      </table>
+    </div>`;
+}
+
+/* Global Slide-over Dashboard Drawer */
+function renderDrawer(){
+  const u = getActiveUser();
+  const pct = Math.round((visited.size / TOTAL) * 100);
+  const avatarHtml = u.photo ? `<img src="${escapeHtml(u.photo)}" alt="${escapeHtml(u.fullName)}"/>` : escapeHtml(getInitials(u.fullName));
+  document.getElementById('drawerBody').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="hp-avatar">${avatarHtml}</div>
+      <div>
+        <div style="font-weight:800;font-size:1.05rem">${escapeHtml(u.fullName)}</div>
+        <div style="font-family:var(--fm);font-size:0.64rem;color:var(--blue-soft)">${escapeHtml(u.studentId)}</div>
+        <div style="font-size:0.74rem;color:var(--sub)">${escapeHtml(u.year)} · ${escapeHtml(u.course)}</div>
+      </div>
+    </div>
+    <div class="hp-progress">
+      <div class="hp-prog-head"><span>Portfolio Progress</span><span>${visited.size}/${TOTAL} (${pct}%)</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div style="font-size:0.8rem;color:var(--body);line-height:1.55">${escapeHtml(u.bio)}</div>
+    <div class="progress-list">
+      ${SLIDE_NAMES.map((n,i) => `<div class="prog-row"><span>${visited.has(i)?'✅':'⬜'} ${escapeHtml(n)}</span><button type="button" class="btn btn-ghost btn-sm" onclick="closeDrawer();goTo(${i})">Go</button></div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:auto">
+      <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="closeDrawer();goTo(4);setRegMode('dashboard')">Full Dashboard</button>
+      <button type="button" class="btn btn-blue btn-sm" style="flex:1" onclick="closeDrawer();goTo(4);setRegMode('register')">Register</button>
+    </div>`;
+}
+function openDrawer(){
+  renderDrawer();
+  document.getElementById('drawerBackdrop').classList.add('open');
+  document.getElementById('dashDrawer').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  document.getElementById('dashDrawer').classList.remove('open');
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 5: OUTRO SITEMAP & SUMMARY
+═══════════════════════════════════════════ */
+function renderSitemap(){
+  document.getElementById('sitemapBody').innerHTML = SLIDE_NAMES.map((name,i) => `
+    <tr>
+      <td style="font-family:var(--fm);color:var(--red-soft)">0${i}</td>
+      <td><strong>${escapeHtml(name)}</strong></td>
+      <td style="font-family:var(--fm);font-size:0.74rem">${escapeHtml(SLIDE_POINTS[i])}</td>
+      <td style="color:var(--sub)">${escapeHtml(SLIDE_DESC[i])}</td>
+      <td>${visited.has(i) ? '<span class="chip chip-ok">Visited</span>' : '<span class="chip">Pending</span>'}</td>
+      <td><button type="button" class="btn btn-ghost btn-sm" onclick="goTo(${i})">Open</button></td>
+    </tr>`).join('');
+}
+
+function copyFullSummary(){
+  const txt = `Gimbert Ludovice — BSIT 1st Year Portfolio Summary (2026)
+Theme: Red & Black with Subtle Blue Background Glow
+Total Score: 90 / 90 pts
+Pages Included:
+0. Intro Landing Page — Hero, Profile Snapshot, metrics bar, bento quick-access
+1. About Me (Act.1 · 20 pts) — Historical Chronicle parchment folio, drop cap, timeline, wax seal
+2. Semantic HTML5 Page (Act.2 · 20 pts) — Openable sub-pages, Fullscreen Reader, Tag X-Ray Outline, Source Viewer
+3. Technology Gallery Landing Page (Act.3 · 30 pts) — Real <img> cards, filters, search, Lightbox, photo upload
+4. Student Registration & Profile Dashboard (Act.4 · 20 pts) — Front Welcoming panel, validated form, Sign In, Dashboard & JSON export
+5. Outro & Summary — Complete requested upgrades recap, sitemap table, print & copy controls`;
+  navigator.clipboard?.writeText(txt).then(() => showToast('📋 Full website summary copied!')).catch(() => showToast('Copy unavailable in this browser.'));
+}
+
+/* ═══════════════════════════════════════════
+   MODALS & TOAST
+═══════════════════════════════════════════ */
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ═══════════════════════════════════════════
+   BOOT / INIT
+═══════════════════════════════════════════ */
+window.addEventListener('resize', () => moveInk(current));
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('welcomeBannerImg').src = ART.welcome;
+  document.getElementById('semSourcePre').textContent = SEM_SOURCE;
+  openSemPage('profile');
+  renderGallery();
+  renderSitemap();
+  syncActiveProfileUI();
+  syncProgressUI();
+  moveInk(0);
+  if(document.fonts?.ready) document.fonts.ready.then(() => moveInk(current));
+});
+</script>
+</body>
+</html>
